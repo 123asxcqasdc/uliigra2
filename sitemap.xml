@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Основное -->
+  <url>
+    <loc>https://uliigra2.c6t.ru/home</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/sitemap</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Платформы, статьи и файлы -->
+  <url>
+    <loc>https://uliigra2.c6t.ru/st</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/sst</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/zvn</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Медиа и развлечения -->
+  <url>
+    <loc>https://uliigra2.c6t.ru/rec</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/glu</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/ulipad</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/phra</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/sgn</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/nick</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Инструменты и утилиты -->
+  <url>
+    <loc>https://uliigra2.c6t.ru/lnk</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/b64</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/rnd</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/sqld</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://uliigra2.c6t.ru/botusidname</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
