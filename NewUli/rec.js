@@ -102,7 +102,7 @@
             const rank = idx+1;
             const name = rec.player || "Аноним";
             const scoreVal = parseInt(rec.value||0);
-            const formatted = scoreVal.toLocaleString('ru-RU');
+            const formatted = scoreVal.toLocaleString(document.documentElement.lang || 'ru');
             let rankClass = '';
             if (rank===1) rankClass='top-1';
             else if (rank===2) rankClass='top-2';
@@ -154,14 +154,14 @@
             const newHash = getDataHash(raw);
             if (newHash === lastDataHash && lastDataHash !== '') {
                 // без изменений, просто обновим время
-                const now = new Date().toLocaleTimeString('ru-RU');
+                const now = new Date().toLocaleTimeString(document.documentElement.lang || 'ru');
                 lastUpdateSpan.innerText = now;
                 return;
             }
             const recordsList = parseRecordsFromRaw(raw);
             updateUIWithAnimation(recordsList);
             lastDataHash = newHash;
-            const now = new Date().toLocaleTimeString('ru-RU');
+            const now = new Date().toLocaleTimeString(document.documentElement.lang || 'ru');
             lastUpdateSpan.innerText = now;
         }).catch(err => {
             console.error(err);
@@ -219,7 +219,7 @@
     }
 
     function resetSettings() {
-        if (confirm(' вернуть настройки улитки по умолчанию?')) {
+        if (confirm(window.uliTranslate?.(' вернуть настройки улитки по умолчанию?') ?? ' вернуть настройки улитки по умолчанию?')) {
             refreshSec = 10;
             autoEnabled = true;
             fullscreen = false;
@@ -245,10 +245,10 @@
             const recordsList = parseRecordsFromRaw(raw);
             updateUIWithAnimation(recordsList);
             lastDataHash = newHash;
-            const now = new Date().toLocaleTimeString('ru-RU');
+            const now = new Date().toLocaleTimeString(document.documentElement.lang || 'ru');
             lastUpdateSpan.innerText = now;
         } else {
-            const now = new Date().toLocaleTimeString('ru-RU');
+            const now = new Date().toLocaleTimeString(document.documentElement.lang || 'ru');
             lastUpdateSpan.innerText = now;
         }
     });
