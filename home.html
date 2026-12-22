@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="/assets/lang/locale.css">
-  <script src="/assets/lang/locale.js" defer></script>
+  <script src="/assets/lang/locale.js?v=2" defer></script>
   <link rel="stylesheet" href="/NewUli/loading.css?v=8">
   <script src="/NewUli/loading.js?v=9"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -122,19 +122,6 @@
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="161.6" height="152.8" viewBox="0,0,161.6,152.8" class="uli-splash-orbit" aria-hidden="true"><defs><radialGradient cx="189.3" cy="180" r="30.6" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" /><stop offset="1" stop-color="#ff0000" stop-opacity="0" /></radialGradient><radialGradient cx="240.5" cy="133.4" r="30.6" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#70da56" /><stop offset="1" stop-color="#70da56" stop-opacity="0" /></radialGradient><radialGradient cx="287.9" cy="179.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#0030d9" /><stop offset="1" stop-color="#0030d9" stop-opacity="0" /></radialGradient><radialGradient cx="239.5" cy="226.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#be55d9" /><stop offset="1" stop-color="#be55d9" stop-opacity="0" /></radialGradient></defs><g transform="translate(-158.7,-103.8)"><g stroke="#000000" stroke-width="0" stroke-miterlimit="10"><g class="uli-splash-dot" style="--delay:0ms;--fly-x:-110vmax;--fly-y:0px"><path d="M219.9,180c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-1)" /></g><g class="uli-splash-dot" style="--delay:75ms;--fly-x:0px;--fly-y:-110vmax"><path d="M270.6,133.8c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89992,0 30.6,13.43146 30.6,30z" fill="url(#color-2)" /></g><g class="uli-splash-dot" style="--delay:150ms;--fly-x:110vmax;--fly-y:0px"><path d="M320.3,180c0,16.56854 -13.70008,30 -30.6,30c-16.89992,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-3)" /></g><g class="uli-splash-dot" style="--delay:225ms;--fly-x:0px;--fly-y:110vmax"><path d="M270.6,226.6c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-4)" /></g></g></g></svg>
   </div>
 
-  <!-- Кнопка возврата порядка карточек -->
-  <button
-    type="button"
-    aria-label="Вернуть исходный порядок карточек"
-    id="reset-order-btn"
-    title="Вернуть исходный порядок карточек"
-    class="fixed top-5 right-5 md:top-8 md:right-8 z-50 p-3 bg-black/50 hover:bg-[#072413] border-0 text-white/80 hover:text-green-300 transition-colors backdrop-blur-md rounded-none shadow-2xl flex items-center justify-center group cursor-pointer"
-  >
-    <svg id="reset-icon" class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-    </svg>
-  </button>
-
   <!-- Шапка сайта -->
   <header class="w-full pt-12 pb-6 flex justify-center items-center animate-header">
     <div class="flex items-center gap-3">
@@ -151,6 +138,21 @@
 
   <!-- Сетка с карточками -->
   <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow" style="perspective: 1200px;">
+    <div class="flex justify-end mb-3">
+      <!-- Кнопка возврата порядка карточек -->
+        <button
+          type="button"
+          aria-label="Вернуть исходный порядок карточек"
+          id="reset-order-btn"
+          title="Вернуть исходный порядок карточек"
+          class="p-2 gap-2 bg-black/50 hover:bg-[#072413] border-0 text-white/80 hover:text-green-300 transition-colors backdrop-blur-md rounded-none shadow-2xl flex items-center justify-center group cursor-pointer"
+        >
+          <svg id="reset-icon" class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Сбросить порядок</span>
+        </button>
+    </div>
     <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
 
       <!-- 1. Связь с Улитосом -->

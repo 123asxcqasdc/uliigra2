@@ -3,7 +3,17 @@
   const key = 'uli_locale';
   const root = document.documentElement;
   const stored = () => { try { return localStorage.getItem(key); } catch { return null; } };
-  let language = stored() === 'en' ? 'en' : 'ru';
+  function preferredLanguage() {
+    const saved = stored();
+    if (saved === 'en' || saved === 'ru') return saved;
+    const preferences = [...(navigator.languages || []), navigator.language];
+    for (const preference of preferences) {
+      const base = preference?.toLowerCase().split('-')[0];
+      if (base === 'en' || base === 'ru') return base;
+    }
+    return 'ru';
+  }
+  let language = preferredLanguage();
   let messages = Object.create(null);
   let patterns = [];
   let dictionary;
@@ -60,7 +70,7 @@
   }
 
   function loadDictionary() {
-    dictionary ??= fetch('/assets/lang/en.json?v=1')
+    dictionary ??= fetch('/assets/lang/en.json?v=2')
       .then(response => { if (!response.ok) throw new Error('Locale unavailable'); return response.json(); })
       .then(entries => {
         for (const [source, template] of Object.entries(entries)) {
@@ -87,8 +97,9 @@
   }
 
   window.uliTranslate = translate;
+  window.addEventListener('languagechange', () => apply(preferredLanguage()));
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) apply(stored());
+    if (event.key === key || event.key === null) apply(preferredLanguage());
   });
 
   if (!script.hasAttribute('data-no-switch')) {
