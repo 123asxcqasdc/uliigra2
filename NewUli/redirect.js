@@ -47,7 +47,7 @@ window.addEventListener('pagehide', () => clearTimeout(raceTimer));
 
 async function redirect() {
   const code = location.search.slice(1);
-  if (!/^[A-Za-z0-9_-]{1,50}$/.test(code)) throw new Error('Не указан корректный код ссылки.');
+  if (!code || /[.#$\[\]/]/.test(code) || new TextEncoder().encode(code).length > 768) throw new Error('Не указан корректный код ссылки.');
   if (typeof firebase === 'undefined') throw new Error('Не удалось подключиться. Попробуйте ещё раз.');
   firebase.initializeApp({
         apiKey: "AIzaSyDTx2Y9ctiWp26YeMmAHAxDZd_gVI_ZMdw",
