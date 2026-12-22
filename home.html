@@ -67,6 +67,29 @@
             white-space: nowrap;
         }
 
+        .newuli-announcement {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+            padding: 1.25rem;
+            color: #eef9f2;
+            background: #062719;
+            border: 1px solid #386850;
+        }
+        .newuli-announcement h2 { color: #6ce8a8; font-size: 1.25rem; margin-bottom: .35rem; }
+        .newuli-announcement p { color: #acccbb; line-height: 1.5; }
+        .newuli-announcement a {
+            background: #6ce8a8;
+            color: #031a10;
+            padding: .65rem 1rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .newuli-announcement a:focus-visible { outline: 2px solid #daffe6; outline-offset: 4px; }
+        .preview-mode .newuli-announcement { display: none; }
+
         /* главный контейнер */
         .main-container {
             max-width: 1000px;
@@ -332,6 +355,14 @@
         <span style="background: transparent; filter: none;">УЛИ</span>
         <span class="snail-icon-big">🐌</span>
     </div>
+
+    <aside class="newuli-announcement" aria-labelledby="newuli-title">
+        <div>
+            <h2 id="newuli-title">Доступна экспериментальная версия Ули</h2>
+            <p>Новый каталог и обновлённые инструменты. Старая версия остаётся доступной.</p>
+        </div>
+        <a href="/NewUli/">Открыть NewUli</a>
+    </aside>
 
     <!-- КОНТЕЙНЕР СПИСКА ССЫЛОК -->
     <div id="snail-links-container">
