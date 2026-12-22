@@ -303,8 +303,8 @@ async function openByCode(code) {
         const mimeType = fileData.mimeType || 'application/octet-stream';
         const totalChunks = fileData.totalChunks || 0;
         const uploadedAt = fileData.uploadedAt?.toDate?.() || new Date();
-        const dateStr = uploadedAt.toLocaleDateString('ru-RU') + ' ' +
-                       uploadedAt.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+        const dateStr = uploadedAt.toLocaleDateString(document.documentElement.lang || 'ru') + ' ' +
+                       uploadedAt.toLocaleTimeString(document.documentElement.lang || 'ru', {hour: '2-digit', minute: '2-digit'});
 
         if (totalChunks === 0) {
             throw new Error('Файл поврежден');

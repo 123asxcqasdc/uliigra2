@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+  <script src="/assets/lang/locale.js" defer data-no-switch></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>🐌 УЛИТОПАД</title>
     <style>
@@ -49,6 +50,30 @@
             height: 100%;
             background: transparent;
         }
+        #snail-loading {
+            position: fixed;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            z-index: 2;
+            width: min(224px, calc(100vw - 24px));
+            padding: 9px 11px;
+            border: 1px solid #5b7962;
+            border-radius: 8px;
+            background: #142819eb;
+            color: #f0fff2;
+            font: 13px/1.4 system-ui, sans-serif;
+            pointer-events: none;
+        }
+
+        #snail-load-progress {
+            display: block;
+            width: 100%;
+            height: 6px;
+            margin-top: 6px;
+            accent-color: #90df98;
+        }
+
+        #snail-load-progress[hidden] { display: none; }
     </style>
 </head>
 <body>
@@ -62,6 +87,11 @@
     <div id="canvas-container">
         <canvas id="snailCanvas"></canvas>
     </div>
+
+    <aside id="snail-loading" hidden>
+        <span id="snail-load-label" role="status">Получаем список улиток…</span>
+        <progress id="snail-load-progress" aria-label="Загрузка изображений улиток"></progress>
+    </aside>
 
     <script>
         // ============================================================
@@ -85,6 +115,15 @@
         // ============================================================
         const canvas = document.getElementById('snailCanvas');
         const ctx = canvas.getContext('2d');
+        const loadingNotice = document.getElementById('snail-loading');
+        const loadingLabel = document.getElementById('snail-load-label');
+        const loadingProgress = document.getElementById('snail-load-progress');
+
+        function finishLoading(message) {
+            loadingLabel.textContent = message;
+            loadingProgress.hidden = !snailImages.length;
+            setTimeout(() => { loadingNotice.hidden = true; }, snailImages.length ? 900 : 3500);
+        }
 
         let W, H;
         let snails = [];
@@ -111,7 +150,7 @@
         // ============================================================
         async function fetchImageUrls() {
             try {
-                const resp = await fetch(`${DATABASE_URL}/images.json`);
+                const resp = await fetch(`${DATABASE_URL}/images.json`, { signal: AbortSignal.timeout(15000) });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const data = await resp.json();
                 
@@ -181,10 +220,15 @@
             }
 
             let index = 0;
+            loadingLabel.textContent = 'Загружаем улиток…';
+            loadingProgress.max = urls.length;
+            loadingProgress.value = 0;
 
             function loadNext() {
                 if (index >= urls.length) {
-                    console.log(`✅ Загружено ${snailImages.length} картинок`);
+                    finishLoading(snailImages.length
+                        ? `Улитки загружены: ${snailImages.length} из ${urls.length}`
+                        : 'Не удалось загрузить улиток');
                     return;
                 }
 
@@ -192,23 +236,22 @@
                 const img = new Image();
                 img.crossOrigin = 'anonymous';
                 
-                img.onload = () => {
-                    snailImages.push(img);
-                    
-                    if (snailImages.length === 1 && !isReady) {
-                        startSnailArmy();
+                function settle(loaded) {
+                    clearTimeout(timeout);
+                    img.onload = img.onerror = null;
+                    if (loaded) {
+                        snailImages.push(img);
+                        if (snailImages.length === 1 && !isReady) startSnailArmy();
+                    } else {
+                        console.warn('Не загружено:', url);
                     }
-                    
                     index++;
+                    loadingProgress.value = index;
                     setTimeout(loadNext, 20);
-                };
-                
-                img.onerror = () => {
-                    console.warn('Не загружено:', url);
-                    index++;
-                    setTimeout(loadNext, 20);
-                };
-                
+                }
+                const timeout = setTimeout(() => settle(false), 15000);
+                img.onload = () => settle(true);
+                img.onerror = () => settle(false);
                 img.src = url;
             }
 
@@ -309,9 +352,10 @@
         // ЗАПУСК
         // ============================================================
         async function init() {
+            loadingNotice.hidden = false;
             const urls = await fetchImageUrls();
             if (urls.length === 0) {
-                console.warn('⚠️ Нет картинок улиток');
+                finishLoading('Не удалось получить список улиток');
                 return;
             }
 
@@ -320,6 +364,7 @@
         }
 
         init().catch(e => {
+            finishLoading('Не удалось загрузить улиток');
             console.error(e);
         });
     </script>

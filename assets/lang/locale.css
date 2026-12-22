@@ -1,0 +1,15 @@
+.uli-language {
+  position: fixed;
+  inset: max(.65rem, env(safe-area-inset-top)) max(.65rem, env(safe-area-inset-right)) auto auto;
+  z-index: 2147483646;
+  width: auto;
+  min-height: 2.15rem;
+  padding: .25rem .55rem;
+  border: 1px solid #527565;
+  border-radius: .3rem;
+  background: #0a241b;
+  color: #effff5;
+  color-scheme: dark;
+  font: 600 .8rem/1.2 system-ui, sans-serif;
+}
+.uli-language:focus-visible { outline: 2px solid #9cf0ba; outline-offset: 2px; }

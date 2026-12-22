@@ -295,7 +295,7 @@ const firebaseConfig = {
                         if (doc.exists) {
                             const data = doc.data();
                             if (data.createdAt && data.createdAt.toDate) {
-                                data.createdAt = data.createdAt.toDate().toLocaleDateString('ru-RU', {
+                                data.createdAt = data.createdAt.toDate().toLocaleDateString(document.documentElement.lang || 'ru', {
                                     day: '2-digit',
                                     month: '2-digit',
                                     year: 'numeric'
@@ -347,7 +347,7 @@ const firebaseConfig = {
                     snapshot.forEach(doc => {
                         const data = doc.data();
                         if (data.createdAt && data.createdAt.toDate) {
-                            data.createdAt = data.createdAt.toDate().toLocaleDateString('ru-RU', {
+                            data.createdAt = data.createdAt.toDate().toLocaleDateString(document.documentElement.lang || 'ru', {
                                 day: '2-digit',
                                 month: '2-digit',
                                 year: 'numeric'

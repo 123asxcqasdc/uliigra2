@@ -44,21 +44,21 @@ const firebaseConfig = {
         const infoText = document.getElementById('infoText');
 
         if (!longUrl) {
-            alert('введите ссылку');
+            alert(window.uliTranslate?.('введите ссылку') ?? 'введите ссылку');
             return;
         }
 
         try {
             if (!['http:', 'https:'].includes(new URL(longUrl).protocol)) throw new Error('Invalid protocol');
         } catch {
-            alert('ссылка должна начинаться с http:// или https://');
+            alert(window.uliTranslate?.('ссылка должна начинаться с http:// или https://') ?? 'ссылка должна начинаться с http:// или https://');
             return;
         }
 
         let shortCode = customCode;
 
         if (customCode && !/^[A-Za-z0-9_-]{1,50}$/.test(customCode)) {
-            alert('Используйте только латинские буквы, цифры, дефис и подчёркивание');
+            alert(window.uliTranslate?.('Используйте только латинские буквы, цифры, дефис и подчёркивание') ?? 'Используйте только латинские буквы, цифры, дефис и подчёркивание');
             return;
         }
 
@@ -72,7 +72,7 @@ const firebaseConfig = {
             if (customCode) {
                 const available = await isCodeAvailable(customCode);
                 if (!available) {
-                    alert('этот код уже занят, выберите другой');
+                    alert(window.uliTranslate?.('этот код уже занят, выберите другой') ?? 'этот код уже занят, выберите другой');
                     return;
                 }
             } else {
@@ -80,7 +80,7 @@ const firebaseConfig = {
                     const candidate = generateCode();
                     if (await isCodeAvailable(candidate)) { shortCode = candidate; break; }
                 }
-                if (!shortCode) { alert('Не удалось получить свободный код. Попробуйте позже.'); return; }
+                if (!shortCode) { alert(window.uliTranslate?.('Не удалось получить свободный код. Попробуйте позже.') ?? 'Не удалось получить свободный код. Попробуйте позже.'); return; }
             }
 
             await database.ref('links/' + shortCode).set({
@@ -104,7 +104,7 @@ const firebaseConfig = {
 
         } catch (error) {
             console.error(error);
-            alert('произошла ошибка при создании ссылки');
+            alert(window.uliTranslate?.('произошла ошибка при создании ссылки') ?? 'произошла ошибка при создании ссылки');
         } finally {
             loading.hidden = true;
             creatingLink = false;
@@ -144,14 +144,14 @@ const firebaseConfig = {
     function makeQr() {
         const value = document.getElementById('qrInput').value.trim();
         if (!value) {
-            alert('введите ссылку или текст');
+            alert(window.uliTranslate?.('введите ссылку или текст') ?? 'введите ссылку или текст');
             return;
         }
         const box = document.getElementById('qrBox');
         if (renderQR(document.getElementById('qrImg'), value)) {
             box.style.display = 'flex';
         } else {
-            alert('не удалось создать QR-код');
+            alert(window.uliTranslate?.('не удалось создать QR-код') ?? 'не удалось создать QR-код');
         }
     }
 
