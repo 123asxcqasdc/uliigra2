@@ -18,8 +18,8 @@ html.uli-loading { overflow: hidden; background: #061810; }
   transition: opacity .66s ease;
 }
 .uli-splash-mark, .uli-splash-orbit { grid-area: 1 / 1; }
-.uli-splash-mark { width: 4rem; height: 4rem; transition: opacity .36s ease, scale .55s ease; }
-.uli-splash-orbit { width: min(48vw, 12rem); overflow: visible; animation: uli-orbit 2s linear infinite; }
+.uli-splash-mark { z-index: 1; width: 4rem; height: 4rem; transition: opacity .36s ease, scale .55s ease; }
+.uli-splash-orbit { z-index: 0; width: 161.6px; max-width: 80vw; height: auto; overflow: visible; animation: uli-orbit 2s linear infinite; }
 .uli-splash-dot { opacity: 0; animation: uli-dot-in .42s ease-out var(--delay) forwards; }
 .uli-splash-dot > path { transform-box: fill-box; transform-origin: center; }
 .uli-loaded .uli-splash { pointer-events: none; }
