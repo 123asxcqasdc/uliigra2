@@ -28,3 +28,12 @@
 .fullscreen-mode .fullscreen-controls { display: flex; align-items: center; }
 .update-toast.show { display: block; position: fixed; bottom: 1rem; right: 1rem; background: #041a12; padding: .65rem .85rem; border: 1px solid var(--line); }
 @media (max-width: 46rem) { .network-layout { grid-template-columns: minmax(0, 1fr); } }
+
+.short-link-loading { grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 3.5rem; }
+.short-link-orbit { position: relative; display: block; width: 1.75rem; aspect-ratio: 1; animation: uli-orbit 2s linear infinite; }
+.short-link-orbit i { position: absolute; width: .37rem; height: .37rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 .35rem currentColor; }
+.short-link-orbit i:nth-child(1) { top: 40%; left: 0; color: #ff5252; }
+.short-link-orbit i:nth-child(2) { left: 40%; top: 0; color: #70da56; }
+.short-link-orbit i:nth-child(3) { top: 40%; right: 0; color: #55bfff; }
+.short-link-orbit i:nth-child(4) { left: 40%; bottom: 0; color: #ffce55; }
+@media (prefers-reduced-motion: reduce) { .short-link-orbit { animation: none; } }

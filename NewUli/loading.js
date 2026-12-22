@@ -46,7 +46,6 @@
   const started = performance.now();
   let leaving = false;
   let outgoing = false;
-  let working = false;
   const fallback = outgoingOnly ? null : setTimeout(finish, 6000);
 
   function reset() {
@@ -59,14 +58,14 @@
     leaving = true;
     clearTimeout(fallback);
     setTimeout(() => {
-      if (outgoing || working) return;
+      if (outgoing) return;
       root.classList.add('uli-loaded');
       setTimeout(() => { if (!outgoing) reset(); }, reduced ? 0 : 780);
     }, reduced ? 0 : Math.max(0, (continuing ? 100 : 500) - (performance.now() - started)));
   }
 
   window.uliNavigate = (destination, iconUrl, card) => {
-    if (outgoing || working) return;
+    if (outgoing) return;
     const overlay = splash();
     const url = new URL(destination, location.href);
     if (!overlay || reduced || /\/redirect(?:\.html)?$/.test(url.pathname)) {
@@ -101,29 +100,6 @@
     setTimeout(() => location.assign(url.href), clip ? 600 : 500);
   };
 
-  window.uliBeginWork = label => {
-    const overlay = splash();
-    if (!overlay) return () => {};
-    working = true;
-    clearTimeout(fallback);
-    reset();
-    const status = document.createElement('span');
-    status.className = 'uli-splash-status';
-    status.textContent = label;
-    overlay.setAttribute('aria-label', label);
-    overlay.appendChild(status);
-    void overlay.offsetWidth;
-    root.classList.add('uli-loading');
-    return () => {
-      working = false;
-      root.classList.add('uli-loaded');
-      setTimeout(() => {
-        status.remove();
-        overlay.setAttribute('aria-label', 'Загрузка страницы');
-        if (!outgoing && !working) reset();
-      }, reduced ? 0 : 780);
-    };
-  };
   if (!outgoingOnly) window.addEventListener('load', finish, { once: true });
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
