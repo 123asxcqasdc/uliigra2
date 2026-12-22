@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/assets/noto-sans/5.2.10/600.css">
   <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tool-layout.css">
   <script src="rnd.js" defer></script>
 </head>
 <body>
@@ -20,33 +21,25 @@
       <h1>Генератор чисел</h1>
       <p>Выберите границы и получите целое число из этого диапазона.</p>
     </header>
-<div class="panel tool-panel">
-
-
-    <div class="number-window" id="numberWindow">
-        <div class="scanline"></div>
-        <div class="track" id="track">
-            <div class="number" id="result" aria-live="polite">0</div>
+    <section class="tool-layout number-layout" aria-label="Генератор">
+      <div class="tool-settings">
+        <h2>Диапазон</h2>
+        <div class="tool-inputs">
+          <label for="min">От<input type="number" id="min" value="1" inputmode="numeric"></label>
+          <label for="max">До<input type="number" id="max" value="100" inputmode="numeric"></label>
         </div>
-    </div>
-
-    <div class="range">
-        <label for="min">от</label>
-        <input type="number" id="min" value="1" inputmode="numeric" enterkeyhint="done">
-        <label for="max">до</label>
-        <input type="number" id="max" value="100" inputmode="numeric" enterkeyhint="done">
-    </div>
-    <div class="error" id="error"></div>
-
-    <button id="spinBtn" type="button">Крутить</button>
-
-    <div class="info">
-        <div class="info-row"><span>Unix time:</span> <span id="unixtime">—</span></div>
-        <div class="info-row"><span>День месяца (итераций):</span> <span id="day">—</span></div>
-    </div>
-
-
-</div>
+        <div class="error" id="error" role="status"></div>
+        <button id="spinBtn" type="button" class="primary">Крутить</button>
+      </div>
+      <div class="tool-result" id="numberWindow">
+        <span class="tool-label">Результат</span>
+        <div id="track"><output id="result" for="min max">0</output></div>
+        <dl class="tool-meta">
+          <div><dt>Unix time</dt><dd id="unixtime">—</dd></div>
+          <div><dt>Итераций</dt><dd id="day">—</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
 </body>
 </html>

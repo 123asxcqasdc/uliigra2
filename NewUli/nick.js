@@ -97,57 +97,38 @@
     }
 
     function render(list) {
-        nicksEl.innerHTML = list.map(n =>
-            '<button type="button" class="nick" onclick="copyNick(this)">' +
-                '<span>' + escapeHtml(n) + '</span>' +
-                '<span class="copied">скопировано!</span>' +
-            '</button>'
-        ).join('');
+        nicksEl.replaceChildren(...list.map(nick => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = nick;
+            button.addEventListener('click', () => copyNick(nick, button));
+            return button;
+        }));
     }
 
-    function escapeHtml(s) {
-        return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    }
-
-    function copyNick(el) {
-        const text = el.querySelector('span').textContent;
-        writeClipboard(text);
-        el.classList.add('done');
-        setTimeout(() => el.classList.remove('done'), 900);
-    }
-
-    function copyBest(btn) {
-        if (!lastNicks.length) return;
-        const best = lastNicks[Math.floor(Math.random() * lastNicks.length)];
-        writeClipboard(best);
-        const old = btn.textContent;
-        btn.textContent = 'скопировано: ' + best;
-        setTimeout(() => { btn.textContent = old; }, 1600);
-    }
-
-    function writeClipboard(text) {
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-        } else {
-            fallbackCopy(text);
+    async function copyNick(nick, button) {
+        const status = document.getElementById('nick-status');
+        try {
+            await navigator.clipboard.writeText(nick);
+            status.textContent = `Скопировано: ${nick}`;
+            button?.classList.add('done');
+            setTimeout(() => button?.classList.remove('done'), 900);
+        } catch {
+            status.textContent = 'Не удалось скопировать ник.';
         }
     }
 
-    function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        ta.remove();
+    function copyBest() {
+        if (lastNicks.length) copyNick(lastNicks[Math.floor(Math.random() * lastNicks.length)]);
     }
 
     function setStyle(s) {
         style = s;
-        document.querySelectorAll('.style-btn').forEach(b =>
-            b.classList.toggle('active', b.dataset.style === s));
+        document.querySelectorAll('.style-btn').forEach(b => {
+            const selected = b.dataset.style === s;
+            b.classList.toggle('active', selected);
+            b.setAttribute('aria-pressed', String(selected));
+        });
         generate();
     }
 

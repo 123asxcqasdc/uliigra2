@@ -81,17 +81,19 @@ const FALLBACK = [
 
     function toggleAll() {
         if (!loaded) return;
-        const show = !allListEl.classList.contains('show');
-        if (show && !allListEl.dataset.built) {
-            allListEl.innerHTML = phrases.map((p, i) =>
-                '<div class="row"><span class="num">' + (i + 1) + '.</span><span>' +
-                p.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) +
-                '</span></div>'
-            ).join('');
-            allListEl.dataset.built = '1';
+        const show = allListEl.hidden;
+        if (show && !allListEl.childElementCount) {
+            allListEl.append(...phrases.map(phrase => {
+                const row = document.createElement('li');
+                const text = document.createElement('span');
+                text.textContent = phrase;
+                row.append(text);
+                return row;
+            }));
         }
-        allListEl.classList.toggle('show', show);
-        allBtn.textContent = show ? 'скрыть список' : 'показать все';
+        allListEl.hidden = !show;
+        allBtn.setAttribute('aria-expanded', String(show));
+        allBtn.textContent = show ? 'Скрыть список' : 'Показать все';
     }
 
     document.addEventListener('keydown', e => {
