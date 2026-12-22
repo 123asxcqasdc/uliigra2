@@ -66,3 +66,13 @@ html.uli-loading { overflow: hidden; background: #061810; }
   .uli-continuing .uli-splash-orbit { animation-delay: var(--uli-orbit-delay, 0ms); }
   .uli-continuing .uli-splash-dot { animation: none; opacity: 1; }
 }
+
+.uli-splash-status {
+  position: absolute;
+  inset: auto 1rem max(2rem, env(safe-area-inset-bottom));
+  text-align: center;
+  color: #b8ddc7;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  transition: opacity .36s ease;
+}
+.uli-loaded .uli-splash-status { opacity: 0; }
