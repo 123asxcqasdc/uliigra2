@@ -17,13 +17,21 @@ html.uli-loading { overflow: hidden; background: #061810; }
   background: radial-gradient(ellipse at center, #103629, #061810 66%);
   transition: opacity .66s ease;
 }
-.uli-splash-mark, .uli-splash-orbit { grid-area: 1 / 1; }
-.uli-splash-mark { z-index: 1; width: 4rem; height: 4rem; transition: opacity .36s ease, scale .55s ease; }
+.uli-splash-mark, .uli-splash-orbit, .uli-splash::after { grid-area: 1 / 1; }
+.uli-splash::after {
+  content: "";
+  z-index: 1;
+  width: 104px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #103629 55%, transparent 71%);
+  transition: opacity .36s ease;
+}
+.uli-splash-mark { z-index: 2; width: 96px; height: 96px; transition: opacity .36s ease, scale .55s ease; }
 .uli-splash-orbit { z-index: 0; width: 161.6px; max-width: 80vw; height: auto; overflow: visible; animation: uli-orbit 2s linear infinite; }
 .uli-splash-dot { opacity: 0; animation: uli-dot-in .42s ease-out var(--delay) forwards; }
 .uli-splash-dot > path { transform-box: fill-box; transform-origin: center; }
 .uli-loaded .uli-splash { pointer-events: none; }
-.uli-loaded .uli-splash::before, .uli-loaded .uli-splash-mark { opacity: 0; }
+.uli-loaded .uli-splash::before, .uli-loaded .uli-splash::after, .uli-loaded .uli-splash-mark { opacity: 0; }
 .uli-loaded .uli-splash-mark { scale: .85; }
 .uli-loaded .uli-splash-dot > path { animation: uli-dot-out .75s cubic-bezier(.3,.1,.55,1) both; }
 @keyframes uli-orbit { to { transform: rotate(360deg); } }
@@ -33,7 +41,7 @@ html.uli-loading { overflow: hidden; background: #061810; }
   to { transform: translate(var(--fly-x), var(--fly-y)) scale(2.6); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .uli-splash::before, .uli-splash-mark { transition: none; }
+  .uli-splash::before, .uli-splash::after, .uli-splash-mark { transition: none; }
   .uli-splash-orbit, .uli-splash-dot, .uli-loaded .uli-splash-dot > path { animation: none; }
   .uli-splash-dot { opacity: 1; }
 }
@@ -66,3 +74,6 @@ html.uli-loading { overflow: hidden; background: #061810; }
   .uli-continuing .uli-splash-orbit { animation-delay: var(--uli-orbit-delay, 0ms); }
   .uli-continuing .uli-splash-dot { animation: none; opacity: 1; }
 }
+
+.uli-outgoing .uli-splash::after { animation: uli-center-mask-in .46s ease both; }
+@keyframes uli-center-mask-in { from { opacity: 0; } to { opacity: 1; } }

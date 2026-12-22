@@ -1,4 +1,5 @@
 (() => {
+  const outgoingOnly = document.currentScript.hasAttribute('data-outgoing-only');
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const key = 'newuli-splash-handoff';
@@ -16,11 +17,11 @@
     }
   } catch {}
 
-  root.classList.add('uli-loading');
+  if (!outgoingOnly) root.classList.add('uli-loading');
   const started = performance.now();
   let leaving = false;
   let outgoing = false;
-  const fallback = setTimeout(finish, 6000);
+  const fallback = outgoingOnly ? null : setTimeout(finish, 6000);
 
   function reset() {
     root.classList.remove('uli-loading', 'uli-loaded', 'uli-continuing', 'uli-outgoing');
@@ -71,7 +72,15 @@
     setTimeout(() => location.assign(url.href), clip ? 600 : 500);
   };
 
-  window.addEventListener('load', finish, { once: true });
+  if (!outgoingOnly) window.addEventListener('load', finish, { once: true });
+  if (outgoingOnly) document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-uli-transition]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.uliNavigate(link.href, splash().querySelector('.uli-splash-mark').src,
+      link.closest('.newuli-announcement'));
+  });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     clearTimeout(fallback);
