@@ -101,10 +101,6 @@
     }
     .sortable-preview::before { opacity: 0; }
 
-    .rotate-reset {
-      transform: rotate(-360deg);
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
     .tilt-card h2 { padding-right: .25rem; }
     a:focus-visible, button:focus-visible { outline: 2px solid #daffe6; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) {
@@ -138,16 +134,16 @@
 
   <!-- Сетка с карточками -->
   <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow" style="perspective: 1200px;">
-    <div class="flex justify-end mb-3">
+    <div id="reset-order-toolbar" class="mb-3 text-right" hidden>
       <!-- Кнопка возврата порядка карточек -->
         <button
           type="button"
           aria-label="Вернуть исходный порядок карточек"
           id="reset-order-btn"
           title="Вернуть исходный порядок карточек"
-          class="p-2 gap-2 bg-black/50 hover:bg-[#072413] border-0 text-white/80 hover:text-green-300 transition-colors backdrop-blur-md rounded-none shadow-2xl flex items-center justify-center group cursor-pointer"
+          class="p-2 gap-2 bg-black/50 hover:bg-[#072413] border-0 text-white/80 hover:text-green-300 transition-colors backdrop-blur-md rounded-none shadow-2xl inline-flex items-center justify-center group cursor-pointer"
         >
-          <svg id="reset-icon" class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Сбросить порядок</span>
@@ -378,7 +374,7 @@
   <script>
     const grid = document.getElementById('cards-grid');
     const resetBtn = document.getElementById('reset-order-btn');
-    const resetIcon = document.getElementById('reset-icon');
+    const resetToolbar = document.getElementById('reset-order-toolbar');
 
     // Сохраняем начальный порядок
     const defaultOrder = Array.from(grid.children).map(card => card.getAttribute('data-id'));
@@ -406,6 +402,11 @@
         console.error('Ошибка при чтении порядка:', e);
       }
     }
+
+    function updateResetVisibility() {
+      resetToolbar.hidden = !Array.from(grid.children).some((card, index) => card.dataset.id !== defaultOrder[index]);
+    }
+    updateResetVisibility();
 
     // 2. Назначаем анимацию появления ПО ОЧЕРЕДИ согласно текущей расстановке
     function applySequentialAnimation() {
@@ -445,6 +446,7 @@
       },
       onEnd: () => {
         isDragging = false;
+        updateResetVisibility();
         setTimeout(() => { hasDragged = false; }, 120);
         try {
           localStorage.setItem(storageKey, JSON.stringify([...grid.children].map(card => card.dataset.id)));
@@ -454,9 +456,6 @@
 
     // 4. Кнопка сброса порядка
     resetBtn.addEventListener('click', () => {
-      resetIcon.classList.add('rotate-reset');
-      setTimeout(() => resetIcon.classList.remove('rotate-reset'), 600);
-
       try { localStorage.removeItem(storageKey); } catch {}
 
       const cardElements = Object.create(null);
@@ -469,7 +468,8 @@
           grid.appendChild(cardElements[id]);
         }
       });
-
+      updateResetVisibility();
+      grid.querySelector('a')?.focus({ preventScroll: true });
     });
 
     // 5. 3D-наклон карточек вокруг курсора
