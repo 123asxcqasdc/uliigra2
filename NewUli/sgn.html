@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="loading.css?v=2">
+  <script src="loading.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Генератор улиток — Ули</title>
@@ -15,6 +17,10 @@
   <script src="sgn.js" defer></script>
 </head>
 <body>
+  <div class="uli-splash" role="status" aria-label="Загрузка страницы">
+    <img class="uli-splash-mark" src="/assets/icons/snail.svg" width="64" height="64" alt="">
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="161.6" height="152.8" viewBox="0,0,161.6,152.8" class="uli-splash-orbit" aria-hidden="true"><defs><radialGradient cx="189.3" cy="180" r="30.6" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" /><stop offset="1" stop-color="#ff0000" stop-opacity="0" /></radialGradient><radialGradient cx="240.5" cy="133.4" r="30.6" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#70da56" /><stop offset="1" stop-color="#70da56" stop-opacity="0" /></radialGradient><radialGradient cx="287.9" cy="179.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#0030d9" /><stop offset="1" stop-color="#0030d9" stop-opacity="0" /></radialGradient><radialGradient cx="239.5" cy="226.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#be55d9" /><stop offset="1" stop-color="#be55d9" stop-opacity="0" /></radialGradient></defs><g transform="translate(-158.7,-103.8)"><g stroke="#000000" stroke-width="0" stroke-miterlimit="10"><g class="uli-splash-dot" style="--delay:0ms;--fly-x:-110vmax;--fly-y:0px"><path d="M219.9,180c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-1)" /></g><g class="uli-splash-dot" style="--delay:75ms;--fly-x:0px;--fly-y:-110vmax"><path d="M270.6,133.8c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89992,0 30.6,13.43146 30.6,30z" fill="url(#color-2)" /></g><g class="uli-splash-dot" style="--delay:150ms;--fly-x:110vmax;--fly-y:0px"><path d="M320.3,180c0,16.56854 -13.70008,30 -30.6,30c-16.89992,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-3)" /></g><g class="uli-splash-dot" style="--delay:225ms;--fly-x:0px;--fly-y:110vmax"><path d="M270.6,226.6c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-4)" /></g></g></g></svg>
+  </div>
   <main class="workspace sgn-workspace">
     <nav><a href="./">Все проекты</a></nav>
     <header class="project-heading">

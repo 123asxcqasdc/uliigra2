@@ -1,0 +1,62 @@
+.uli-splash { display: none; }
+html.uli-loading { overflow: hidden; background: #061810; }
+.uli-loading .uli-splash {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.uli-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #103629, #061810 66%);
+  transition: opacity .66s ease;
+}
+.uli-splash-mark, .uli-splash-orbit { grid-area: 1 / 1; }
+.uli-splash-mark { width: 4rem; height: 4rem; transition: opacity .36s ease, scale .55s ease; }
+.uli-splash-orbit { width: min(48vw, 12rem); overflow: visible; animation: uli-orbit 2s linear infinite; }
+.uli-splash-dot { opacity: 0; animation: uli-dot-in .42s ease-out var(--delay) forwards; }
+.uli-splash-dot > path { transform-box: fill-box; transform-origin: center; }
+.uli-loaded .uli-splash { pointer-events: none; }
+.uli-loaded .uli-splash::before, .uli-loaded .uli-splash-mark { opacity: 0; }
+.uli-loaded .uli-splash-mark { scale: .85; }
+.uli-loaded .uli-splash-dot > path { animation: uli-dot-out .75s cubic-bezier(.3,.1,.55,1) both; }
+@keyframes uli-orbit { to { transform: rotate(360deg); } }
+@keyframes uli-dot-in { to { opacity: 1; } }
+@keyframes uli-dot-out {
+  65% { opacity: .8; }
+  to { transform: translate(var(--fly-x), var(--fly-y)) scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uli-splash::before, .uli-splash-mark { transition: none; }
+  .uli-splash-orbit, .uli-splash-dot, .uli-loaded .uli-splash-dot > path { animation: none; }
+  .uli-splash-dot { opacity: 1; }
+}
+
+/* Reveal the interface in the same staggered rhythm as the catalog. */
+@media (prefers-reduced-motion: no-preference) {
+  html.uli-loading:not(.uli-loaded) :is(.animate-header, .animate-card, .animate-snail) {
+    animation-play-state: paused;
+  }
+  html.uli-loading:not(.uli-loaded) body > :not(.uli-splash):not(script):not(style) {
+    visibility: hidden;
+  }
+  .uli-loaded body > :is(header, main, footer):not(.animate-header) {
+    animation: uli-interface-in .62s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .uli-loaded main > :is(nav, header, section, article, div) {
+    animation: uli-interface-in .57s cubic-bezier(.16, 1, .3, 1) var(--uli-enter-delay, 0ms) both;
+  }
+  .uli-loaded main > :nth-child(2) { --uli-enter-delay: 55ms; }
+  .uli-loaded main > :nth-child(3) { --uli-enter-delay: 105ms; }
+  .uli-loaded main > :nth-child(n+4) { --uli-enter-delay: 155ms; }
+}
+@keyframes uli-interface-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
