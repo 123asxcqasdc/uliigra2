@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SStore — Ули</title>
+  <link rel="icon" href="/assets/icons/folder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/400.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tool-layout.css">
+  <link rel="stylesheet" href="project-layout.css">
+  <link rel="stylesheet" href="network-tools.css">
+  <link rel="stylesheet" href="remaining.css">
+  <script src="/assets/firebase/9.23.0/firebase-app-compat.js" defer></script>
+  <script src="/assets/firebase/9.23.0/firebase-firestore-compat.js" defer></script>
+  <script src="sst.js" defer></script>
+</head>
+<body>
+  <main class="workspace sst-workspace">
+    <nav aria-label="Навигация"><a href="./">Все проекты</a></nav>
+    <header class="project-heading">
+      <img src="/assets/icons/folder.svg" alt="" width="48" height="48">
+      <div><h1>SStore</h1><p>Загрузите файл или скачайте его по коду.</p></div>
+    </header>
+    <p id="statusBar" class="tool-label" role="status">Подключение…</p>
+    <div class="network-layout">
+      <section class="tool-settings upload-section" aria-labelledby="upload-title">
+        <h2 id="upload-title">Загрузить файл</h2>
+        <label for="fileInput">Выберите файл или перетащите его сюда<input type="file" id="fileInput"></label>
+        <label for="fileNameInput">Название (необязательно)<input type="text" id="fileNameInput"></label>
+        <button type="button" class="primary" id="uploadBtn">Загрузить</button>
+        <div class="progress-bar" aria-hidden="true"><div id="progressFill"></div></div>
+        <div id="uploadStatus" role="status">Готово к загрузке</div>
+        <div id="chunkProgress"></div><div id="fileInfo" class="tool-label"></div>
+      </section>
+      <section class="tool-settings" aria-labelledby="download-title">
+        <h2 id="download-title">Скачать файл</h2>
+        <label for="codeInput">Код файла<input type="text" id="codeInput" maxlength="6" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="primary" id="openByCodeBtn">Найти файл</button>
+        <div id="fileViewer" class="transfer-result" aria-live="polite">Введите код из шести символов.</div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+</body>
+</html>

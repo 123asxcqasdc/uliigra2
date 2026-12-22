@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SnailTail — Ули</title>
+  <link rel="icon" href="/assets/icons/snailtail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/400.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tool-layout.css">
+  <link rel="stylesheet" href="project-layout.css">
+  <link rel="stylesheet" href="network-tools.css">
+  <link rel="stylesheet" href="remaining.css">
+  <script src="/assets/firebase/10.7.1/firebase-app-compat.js" defer></script>
+  <script src="/assets/firebase/10.7.1/firebase-firestore-compat.js" defer></script>
+  <link rel="stylesheet" href="/assets/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="/assets/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="st.js" defer></script>
+</head>
+<body>
+  <main class="workspace st-workspace">
+    <nav aria-label="Навигация"><a href="./">Все проекты</a></nav>
+    <header class="project-heading">
+      <img src="/assets/icons/snailtail.svg" alt="" width="48" height="48">
+      <div><h1>SnailTail</h1><p>Статьи о проектах, инструментах и разработке.</p></div>
+    </header>
+    <section class="tool-result" aria-label="Статьи">
+      <div class="viewer-bar"><h2>Публикации</h2><button type="button" id="refreshBtn">Обновить</button></div>
+      <div id="contentContainer" aria-busy="true"><p role="status">Загружаем статьи…</p></div>
+    </section>
+  </main>
+</body>
+</html>
