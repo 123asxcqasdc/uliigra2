@@ -86,26 +86,17 @@
       opacity: 1;
     }
 
-    /* Мягкие стили при перетаскивании */
-    .sortable-ghost {
-      opacity: 0.15 !important;
-      transform: scale(0.96) !important;
+    /* SortableJS writes the preview and layout transforms inline. */
+    .sortable-ghost { opacity: 0.15; }
+    .tilt-card:active, .sortable-chosen, .sortable-drag { cursor: grabbing; }
+    .tilt-card.sortable-preview {
+      opacity: .95 !important;
+      pointer-events: none;
+      animation: none !important;
+      transition: none !important;
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8);
     }
-
-    .sortable-preview { opacity: .9 !important; cursor: grabbing; animation: none !important; }
-    .tilt-card:active { cursor: grabbing; }
-
-    .sortable-chosen {
-      cursor: grabbing !important;
-    }
-
-    .sortable-drag {
-      cursor: grabbing !important;
-      opacity: 0.95 !important;
-      transform: scale(1.04) !important;
-      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8) !important;
-      z-index: 100 !important;
-    }
+    .sortable-preview::before { opacity: 0; }
 
     .rotate-reset {
       transform: rotate(-360deg);
@@ -276,13 +267,13 @@
       </div>
 
       <!-- 11. Сократитель ссылок -->
-      <div data-id="card-11" data-url="../lnk" class="animate-card tilt-card aspect-square bg-[#33082b] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+      <div data-id="card-11" data-url="lnk.html" class="animate-card tilt-card aspect-square bg-[#33082b] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
         <div class="card-content relative z-10 flex flex-col pointer-events-none">
           <img src="/assets/icons/ссылка.svg" alt="Ссылка" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
           <h2 class="text-lg md:text-xl font-bold text-fuchsia-300 leading-snug">Сократитель ссылок</h2>
           <p class="text-xs md:text-sm text-fuchsia-100/70 mt-1 leading-relaxed">Сократитель ссылок и QR-коды от Ули</p>
         </div>
-        <a href="../lnk" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-fuchsia-400 hover:bg-fuchsia-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+        <a href="lnk.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-fuchsia-400 hover:bg-fuchsia-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
           Перейти
         </a>
       </div>
@@ -336,13 +327,13 @@
       </div>
 
       <!-- 16. Рейтинги -->
-      <div data-id="card-16" data-url="../rec" class="animate-card tilt-card aspect-square bg-[#30160d] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+      <div data-id="card-16" data-url="rec.html" class="animate-card tilt-card aspect-square bg-[#30160d] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
         <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
           <img src="/assets/icons/ranking.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
           <h2 class="text-lg md:text-xl font-bold text-amber-200 leading-snug">Рейтинги</h2>
           <p class="text-sm text-amber-100/70 leading-relaxed">Рейтинги Ули Игры 2 по количеству полученных ракушек</p>
         </div>
-        <a href="../rec" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+        <a href="rec.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
           Перейти
         </a>
       </div>
@@ -420,7 +411,8 @@
     let hasDragged = false;
 
     grid.addEventListener('pointerdown', event => {
-      event.target.closest('.tilt-card')?.style.removeProperty('transform');
+      const card = event.target.closest('.tilt-card');
+      if (card) card.style.removeProperty('transform');
     }, true);
 
     if (typeof Sortable === 'function') new Sortable(grid, {
@@ -441,9 +433,6 @@
       onStart: () => {
         isDragging = true;
         hasDragged = true;
-        document.querySelectorAll('.tilt-card').forEach(card => {
-          card.style.removeProperty('transform');
-        });
       },
       onEnd: () => {
         isDragging = false;
