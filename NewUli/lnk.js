@@ -89,7 +89,7 @@ const firebaseConfig = {
                 clicks: 0
             });
 
-            const shortUrl = baseUrl + 'NewUli/redirect.html?' + shortCode;
+            const shortUrl = baseUrl + 'redirect?' + shortCode;
             const uliShortUrl = 'https://uli.c6t.ru/r?' + shortCode;
             shortUrlInput.value = shortUrl;
             document.getElementById('shortUrlUli').value = uliShortUrl;
