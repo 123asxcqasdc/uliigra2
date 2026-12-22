@@ -36,7 +36,7 @@ const firebaseConfig = {
     async function createShortLink() {
         const longUrl = document.getElementById('longUrl').value.trim();
         const customCode = document.getElementById('customCode').value.trim();
-        const resultDiv = document.getElementById('result');
+        const resultDiv = document.getElementById('short-link-result');
         const shortUrlInput = document.getElementById('shortUrl');
         const infoText = document.getElementById('infoText');
 

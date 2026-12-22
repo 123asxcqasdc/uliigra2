@@ -10,6 +10,7 @@ let raceTimer;
 function renderRace() {
   racers.forEach((snail, i) => {
     const travel = Math.max(0, snail.parentElement.clientWidth - snail.offsetWidth);
+    snail.parentElement.style.setProperty("--slime-length", `${positions[i] * travel + snail.offsetWidth * .3}px`);
     snail.style.transform = `translateX(${positions[i] * travel}px)`;
   });
 }

@@ -30,3 +30,16 @@
 .toast.show { display: block; position: fixed; inset: auto 1rem 1rem auto; padding: .75rem; border: 1px solid var(--line); background: #041a12; }
 #bot-details dt { margin-top: .75rem; color: var(--muted); }
 #bot-details dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+
+/* The waiting screen is the race itself, not a card in the tool layout. */
+.workspace.redirect-workspace { width: 100%; max-width: none; min-height: 100dvh; margin: 0; padding: 0; }
+.redirect-workspace > nav { position: absolute; z-index: 1; top: 1rem; left: 1rem; }
+.redirect-workspace .race-panel { display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 100dvh; border: 0; padding: 3.5rem clamp(.75rem, 4vw, 4rem) 1.5rem; background: #000; }
+.redirect-workspace .race-track:not([hidden]) { flex: 1; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); padding: 0; }
+.redirect-workspace .race-lane { position: relative; height: auto; min-height: 4rem; border: 0; --slime: #9966ff; }
+.race-lane:nth-child(2) { --slime: #70da56; }
+.race-lane:nth-child(3) { --slime: #f33; }
+.race-lane::before { content: ''; position: absolute; top: calc(50% + clamp(1.1rem, 4vw, 3.4rem)); left: 0; width: var(--slime-length, 0px); height: clamp(3px, .65vw, 8px); border-radius: 999px; background: linear-gradient(90deg, transparent, var(--slime)); opacity: .8; transition: width .7s ease-in-out; }
+.redirect-workspace .race-lane img { position: relative; width: clamp(4rem, 14vw, 10rem); }
+.race-restart .race-lane::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .race-lane::before { transition: none; } }
