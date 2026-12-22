@@ -1,567 +1,512 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ули</title>
-    
-    <!-- ФАВИКОНКА -->
-    <link rel="icon" type="image/png" href="/icon.png">
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/NewUli/loading.css?v=8">
+  <script src="/NewUli/loading.js?v=9"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ули — экспериментальный сайт</title>
 
-    <!-- ОБЩИЕ СТИЛИ -->
-    <link rel="stylesheet" href="/shared.css">
+  <link rel="icon" href="/assets/icons/snail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/400.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/600.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
+  <link rel="stylesheet" href="/assets/tailwindcss/3.4.17/uli.css">
+  <script src="/assets/sortablejs/1.15.2/Sortable.min.js"></script>
 
-    <!-- META-ТЕГИ (будут динамически обновляться) -->
-    <meta property="og:title" content="Ули">
-    <meta property="og:description" content="Страница с ссылками на проекты">
-    <meta property="og:url" content="https://uliigra2.c6t.ru/home">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Ули">
-    <meta name="twitter:description" content="Страница с ссылками на проекты">
+  <style>
+    /* Начальные анимации */
+    @keyframes slideDownHeader {
+      0% {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    @keyframes crawlSnail {
+      0% {
+        opacity: 0;
+        transform: translateX(40px) scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
 
-        body {
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            background-color: #1b3b1b;
-            background-image: radial-gradient(circle at 30% 40%, #2b5a2b 0%, #0e2f0e 90%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1.5rem;
-            position: relative;
-            color: #f0f7da;
-        }
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-        /* декоративные улитки (фон) */
-        body::before {
-            content: "🐌🐌🐌";
-            font-size: 8rem;
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            opacity: 0.08;
-            white-space: nowrap;
-            transform: rotate(-10deg);
-            pointer-events: none;
-            letter-spacing: 2rem;
-        }
+    .animate-header {
+      animation: slideDownHeader 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-        body::after {
-            content: "🐌🐌🐌";
-            font-size: 12rem;
-            position: absolute;
-            bottom: -20px;
-            right: 0;
-            opacity: 0.05;
-            transform: rotate(15deg);
-            pointer-events: none;
-            white-space: nowrap;
-        }
+    .animate-snail {
+      animation: crawlSnail 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+      opacity: 0;
+    }
 
-        .newuli-announcement {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem 1.5rem;
-            padding: 1.25rem;
-            color: #eef9f2;
-            background: #062719;
-            border: 1px solid #386850;
-        }
-        .newuli-announcement h2 { color: #6ce8a8; font-size: 1.25rem; margin-bottom: .35rem; }
-        .newuli-announcement p { color: #acccbb; line-height: 1.5; }
-        .newuli-announcement a {
-            background: #6ce8a8;
-            color: #031a10;
-            padding: .65rem 1rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .newuli-announcement a:focus-visible { outline: 2px solid #daffe6; outline-offset: 4px; }
-        .preview-mode .newuli-announcement { display: none; }
+    .animate-card {
+      animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
 
-        /* главный контейнер */
-        .main-container {
-            max-width: 1000px;
-            width: 100%;
-            background: rgba(30, 50, 30, 0.7);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 3px solid #9bbc7b;
-            border-radius: 30px;
-            box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 2px #6f8c5d inset, 0 0 0 4px #3f6140 inset;
-            padding: 3rem 2rem;
-        }
+    /* 3D наклон карточек и блик */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s ease;
+      will-change: transform;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
 
-        .header-title {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem 1.2rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-            font-size: 3.2rem;
-            font-weight: 800;
-            text-shadow: 3px 3px 0 #2d4a2d, 5px 5px 0 #1b331b;
-            color: #e2f0c0;
-            letter-spacing: 2px;
-        }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.15), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        .snail-icon-big {
-            font-size: 3.8rem;
-            transform: rotate(15deg);
-            transition: transform 0.2s;
-            filter: drop-shadow(2px 4px 4px #0f2a0f);
-        }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
 
-        .snail-icon-big:hover {
-            transform: rotate(25deg) scale(1.1);
-        }
+    /* SortableJS writes the preview and layout transforms inline. */
+    .sortable-ghost { opacity: 0.15; }
+    .tilt-card:active, .sortable-chosen, .sortable-drag { cursor: grabbing; }
+    .tilt-card.sortable-preview {
+      opacity: .95 !important;
+      pointer-events: none;
+      animation: none !important;
+      transition: none !important;
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8);
+    }
+    .sortable-preview::before { opacity: 0; }
 
-        /* Стили для режима предпросмотра */
-        .preview-mode .links-grid {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 300px;
-        }
-
-        .preview-mode .snail-card {
-            max-width: 400px;
-            width: 100%;
-            margin: 0 auto;
-            transform: scale(1.05);
-            box-shadow: 0 0 0 4px #f3ffbd, 0 0 30px #c3e88d;
-        }
-
-        .preview-mode .other-cards {
-            display: none;
-        }
-
-        .preview-note {
-            text-align: center;
-            margin: 2rem 0 1rem;
-            padding: 1rem;
-            background: #2f542f;
-            border-radius: 30px;
-            border: 2px dashed #9bbc7b;
-            color: #e2ffb3;
-        }
-
-        .preview-note a {
-            color: #ffefc0;
-            text-decoration: underline wavy #a3d683;
-        }
-
-        .loading-message {
-            text-align: center;
-            font-size: 1.2rem;
-            background: #446644;
-            padding: 1rem;
-            border-radius: 30px;
-            margin: 2rem 0;
-            border: 2px dashed #c7e9a8;
-            color: #fcfae1;
-        }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.8rem;
-            margin: 2.5rem 0 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .snail-card {
-            background: #2e4d2e;
-            border: 2px solid #7eaf7a;
-            border-radius: 24px;
-            padding: 1.5rem 1.2rem 1.2rem 1.2rem;
-            transition: all 0.25s ease;
-            box-shadow: 0 12px 15px -7px #102310, 0 0 0 2px #a7c8a3 inset;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            backdrop-filter: blur(2px);
-        }
-
-        .snail-card:hover {
-            background: #386d38;
-            border-color: #d8f0b5;
-            transform: translateY(-6px) rotate(0.5deg);
-            box-shadow: 0 20px 25px -8px #091409, 0 0 0 3px #c7f0b1 inset;
-            border-radius: 28px;
-        }
-
-        .card-emoji {
-            font-size: 3.5rem;
-            line-height: 1;
-            margin-bottom: 0.6rem;
-            text-align: center;
-            filter: drop-shadow(2px 4px 4px #1e331e);
-            transform: scale(1);
-            transition: transform 0.2s;
-        }
-
-        .snail-card:hover .card-emoji {
-            transform: scale(1.1) rotate(3deg);
-        }
-
-        .card-name {
-            font-size: 1.9rem;
-            font-weight: 800;
-            text-align: center;
-            color: #fcfad6;
-            text-shadow: 0 3px 0 #466b46;
-            margin-bottom: 0.3rem;
-            word-break: break-word;
-            letter-spacing: 1px;
-            border-bottom: 2px dotted #8bb46c;
-            padding-bottom: 0.4rem;
-        }
-
-        .card-description {
-            font-size: 1rem;
-            color: #dcedc4;
-            margin: 0.8rem 0 1.2rem 0;
-            line-height: 1.5;
-            text-align: center;
-            background: #385f38;
-            padding: 0.6rem;
-            border-radius: 20px;
-            border: 1px solid #8ab47a;
-        }
-
-        .card-link {
-            display: inline-block;
-            background: #a3c4a3;
-            color: #1b3f1b;
-            text-decoration: none;
-            font-weight: 700;
-            padding: 0.6rem 1.2rem;
-            border-radius: 30px;
-            font-size: 1.1rem;
-            border: 2px solid #d6f0be;
-            transition: 0.15s;
-            text-align: center;
-            box-shadow: 0 5px 0 #446d44;
-            margin-top: auto;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .card-link:hover {
-            background: #c3e6b3;
-            transform: translateY(-2px);
-            box-shadow: 0 7px 0 #2f542f;
-            color: #0f300f;
-            border-radius: 30px;
-        }
-
-        .card-link:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #2f542f;
-        }
-
-        .error-fallback {
-            background: #4c3d2e;
-            border: 4px dotted #b1c97b;
-            border-radius: 30px;
-            padding: 2rem;
-            text-align: center;
-            font-size: 1.5rem;
-            margin: 2rem 0;
-            color: #ffefc0;
-        }
-
-        .tiny-snail {
-            font-size: 2.5rem;
-            opacity: 0.7;
-            display: inline-block;
-            margin: 0 0.3rem;
-            animation: float 5s infinite ease-in-out;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-            100% { transform: translateY(0); }
-        }
-
-        .footer-snails {
-            margin-top: 3rem;
-            display: flex;
-            justify-content: center;
-            gap: 0.8rem 2rem;
-            flex-wrap: wrap;
-            font-size: 2rem;
-            color: #a2c78d;
-            border-top: 2px dashed #61855e;
-            padding-top: 1.8rem;
-            opacity: 0.8;
-        }
-
-        .footer-snails span {
-            filter: drop-shadow(0 5px 5px #172e17);
-            transition: 0.2s;
-            cursor: default;
-        }
-
-        .footer-snails span:hover {
-            transform: scale(1.2) rotate(5deg);
-            color: #e2ffb3;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 1rem;
-            color: #a3c4a3;
-            text-decoration: none;
-            border: 2px solid #7eaf7a;
-            padding: 0.5rem 1.5rem;
-            border-radius: 40px;
-            transition: 0.2s;
-        }
-
-        .back-link:hover {
-            background: #2f542f;
-            color: #ffefc0;
-            border-color: #d8f0b5;
-        }
-
-        @media (max-width: 600px) {
-            .main-container { padding: 1.5rem 1rem; }
-            .header-title { font-size: 2.5rem; }
-            .card-name { font-size: 1.6rem; }
-        }
-    </style>
-    <link rel="stylesheet" href="/NewUli/loading.css?v=8">
-    <script src="/NewUli/loading.js?v=8" data-outgoing-only defer></script>
+    .rotate-reset {
+      transform: rotate(-360deg);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tilt-card h2 { padding-right: .25rem; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #daffe6; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+      .animate-snail { opacity: 1; }
+    }
+  </style>
 </head>
-<body>
+<body
+  class="text-white font-sans min-h-screen flex flex-col overflow-x-hidden"
+  style="background: radial-gradient(circle at 50% 15%, #052912 0%, #021207 45%, #000000 100%); background-attachment: fixed;"
+>
   <div class="uli-splash" role="status" aria-label="Загрузка страницы">
     <img class="uli-splash-mark" src="/assets/icons/snail.svg" width="64" height="64" alt="">
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="161.6" height="152.8" viewBox="0,0,161.6,152.8" class="uli-splash-orbit" aria-hidden="true"><defs><radialGradient cx="189.3" cy="180" r="30.6" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" /><stop offset="1" stop-color="#ff0000" stop-opacity="0" /></radialGradient><radialGradient cx="240.5" cy="133.4" r="30.6" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#70da56" /><stop offset="1" stop-color="#70da56" stop-opacity="0" /></radialGradient><radialGradient cx="287.9" cy="179.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#0030d9" /><stop offset="1" stop-color="#0030d9" stop-opacity="0" /></radialGradient><radialGradient cx="239.5" cy="226.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#be55d9" /><stop offset="1" stop-color="#be55d9" stop-opacity="0" /></radialGradient></defs><g transform="translate(-158.7,-103.8)"><g stroke="#000000" stroke-width="0" stroke-miterlimit="10"><g class="uli-splash-dot" style="--delay:0ms;--fly-x:-110vmax;--fly-y:0px"><path d="M219.9,180c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-1)" /></g><g class="uli-splash-dot" style="--delay:75ms;--fly-x:0px;--fly-y:-110vmax"><path d="M270.6,133.8c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89992,0 30.6,13.43146 30.6,30z" fill="url(#color-2)" /></g><g class="uli-splash-dot" style="--delay:150ms;--fly-x:110vmax;--fly-y:0px"><path d="M320.3,180c0,16.56854 -13.70008,30 -30.6,30c-16.89992,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-3)" /></g><g class="uli-splash-dot" style="--delay:225ms;--fly-x:0px;--fly-y:110vmax"><path d="M270.6,226.6c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-4)" /></g></g></g></svg>
   </div>
 
-<div class="main-container">
-    <div class="header-title">
-        <span class="snail-icon-big">🐌</span>
-        <span style="background: transparent; filter: none;">УЛИ</span>
-        <span class="snail-icon-big">🐌</span>
-    </div>
+  <!-- Кнопка возврата порядка карточек -->
+  <button
+    type="button"
+    aria-label="Вернуть исходный порядок карточек"
+    id="reset-order-btn"
+    title="Вернуть исходный порядок карточек"
+    class="fixed top-5 right-5 md:top-8 md:right-8 z-50 p-3 bg-black/50 hover:bg-[#072413] border-0 text-white/80 hover:text-green-300 transition-colors backdrop-blur-md rounded-none shadow-2xl flex items-center justify-center group cursor-pointer"
+  >
+    <svg id="reset-icon" class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+    </svg>
+  </button>
 
-    <aside class="newuli-announcement" aria-labelledby="newuli-title">
-        <div>
-            <h2 id="newuli-title">Доступна экспериментальная версия Ули</h2>
-            <p>Новый каталог и обновлённые инструменты. Старая версия остаётся доступной.</p>
+  <!-- Шапка сайта -->
+  <header class="w-full pt-12 pb-6 flex justify-center items-center animate-header">
+    <div class="flex items-center gap-3">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-wide select-none drop-shadow-lg">
+        Ули
+      </h1>
+      <img
+        src="/assets/icons/snail.svg"
+        alt="Улитка"
+        class="w-10 h-10 md:w-12 md:h-12 object-contain select-none animate-snail"
+      />
+    </div>
+  </header>
+
+  <!-- Сетка с карточками -->
+  <main class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow" style="perspective: 1200px;">
+    <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+      <!-- 1. Связь с Улитосом -->
+      <div data-id="card-1" data-url="/NewUli/redirect.html?ulitos" class="animate-card tilt-card aspect-square bg-[#062e18] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/связь.svg" alt="Связь" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-green-300 leading-snug">Связь с Улитосом</h2>
+          <p class="text-xs md:text-sm text-green-100/70 mt-1 leading-relaxed">Связь с главой Ули</p>
         </div>
-        <a href="/NewUli/" data-uli-transition>Открыть NewUli</a>
-    </aside>
+        <a href="/NewUli/redirect.html?ulitos" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-green-500 hover:bg-green-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
 
-    <!-- КОНТЕЙНЕР СПИСКА ССЫЛОК -->
-    <div id="snail-links-container">
-        <div class="loading-message">
-            <span class="tiny-snail">🐌</span> загружаем ракушки... <span class="tiny-snail">🐌</span>
+      <!-- 2. Uli packager -->
+      <div data-id="card-2" data-url="/NewUli/redirect.html?ulip" class="animate-card tilt-card aspect-square bg-[#042a24] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/упаковщик.svg" alt="Упаковщик" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-emerald-300 leading-snug">Uli packager</h2>
+          <p class="text-xs md:text-sm text-emerald-100/70 mt-1 leading-relaxed">Упаковщик проектов TurboWarp от Ули</p>
         </div>
+        <a href="/NewUli/redirect.html?ulip" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-emerald-400 hover:bg-emerald-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 3. Uliblock -->
+      <div data-id="card-3" data-url="/NewUli/redirect.html?uliblk" class="animate-card tilt-card aspect-square bg-[#1b3007] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/улиблок.svg" alt="Улиблок" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-lime-300 leading-snug">Uliblock</h2>
+          <p class="text-xs md:text-sm text-lime-100/70 mt-1 leading-relaxed">Редактор проектов TurboWarp с открытым исходным кодом</p>
+        </div>
+        <a href="/NewUli/redirect.html?uliblk" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-lime-400 hover:bg-lime-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 4. Просмотр SQLite -->
+      <div data-id="card-4" data-url="sqld.html" class="animate-card tilt-card aspect-square bg-[#081d3d] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/sql.svg" alt="SQL" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-blue-300 leading-snug">Просмотр SQLite</h2>
+          <p class="text-xs md:text-sm text-blue-100/70 mt-1 leading-relaxed">Открывайте базы SQLite прямо в браузере</p>
+        </div>
+        <a href="sqld.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-blue-500 hover:bg-blue-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 5. Генератор чисел -->
+      <div data-id="card-5" data-url="rnd.html" class="animate-card tilt-card aspect-square bg-[#382e04] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/числа.svg" alt="Числа" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-yellow-300 leading-snug">Генератор чисел</h2>
+          <p class="text-xs md:text-sm text-yellow-100/70 mt-1 leading-relaxed">Случайное число от и до</p>
+        </div>
+        <a href="rnd.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 6. Кодировщик -->
+      <div data-id="card-6" data-url="b64.html" class="animate-card tilt-card aspect-square bg-[#05331c] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/шифр.svg" alt="Шифр" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-emerald-300 leading-snug">Кодировщик</h2>
+          <p class="text-xs md:text-sm text-emerald-100/70 mt-1 leading-relaxed">Base64, URL и hex — туда и обратно</p>
+        </div>
+        <a href="b64.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 7. Улитко-приколы -->
+      <div data-id="card-7" data-url="phra.html" class="animate-card tilt-card aspect-square bg-[#2b160a] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/snail.svg" alt="Приколы" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-[#e8ba82] leading-snug">Улитко-приколы</h2>
+          <p class="text-xs md:text-sm text-[#e8ba82]/70 mt-1 leading-relaxed">Приколы про улиток — по одному за раз</p>
+        </div>
+        <a href="phra.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-[#b87c42] hover:bg-[#cf8f4e] text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 8. Генератор ников -->
+      <div data-id="card-8" data-url="nick.html" class="animate-card tilt-card aspect-square bg-[#0a203f] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/ники.svg" alt="Ники" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-sky-300 leading-snug">Генератор ников</h2>
+          <p class="text-xs md:text-sm text-sky-100/70 mt-1 leading-relaxed">Придумайте улитко-ник себе и друзьям</p>
+        </div>
+        <a href="nick.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 9. SnailTail -->
+      <div data-id="card-9" data-url="st.html" class="animate-card tilt-card aspect-square bg-[#22272c] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/snailtail.svg" alt="SnailTail" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-gray-200 leading-snug">SnailTail</h2>
+          <p class="text-xs md:text-sm text-gray-400 mt-1 leading-relaxed">Статьи от ули</p>
+        </div>
+        <a href="st.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-gray-300 hover:bg-white text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 10. Long Call 98 -->
+      <div data-id="card-10" data-url="/NewUli/redirect.html?longcall" class="animate-card tilt-card aspect-square bg-[#052b22] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/phone.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-teal-300 leading-snug">Long Call 98</h2>
+          <p class="text-sm text-teal-100/70 leading-relaxed">Лёгкое приложение для звонков в стиле Windows 9x</p>
+        </div>
+        <a href="/NewUli/redirect.html?longcall" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-teal-400 hover:bg-teal-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 11. Сократитель ссылок -->
+      <div data-id="card-11" data-url="lnk.html" class="animate-card tilt-card aspect-square bg-[#33082b] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/ссылка.svg" alt="Ссылка" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-fuchsia-300 leading-snug">Сократитель ссылок</h2>
+          <p class="text-xs md:text-sm text-fuchsia-100/70 mt-1 leading-relaxed">Сократитель ссылок и QR-коды от Ули</p>
+        </div>
+        <a href="lnk.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-fuchsia-400 hover:bg-fuchsia-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 12. Улипад -->
+      <div data-id="card-12" data-url="/ulipad" class="animate-card tilt-card aspect-square bg-[#07243b] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/canvas.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-sky-300 leading-snug">Улипад</h2>
+          <p class="text-sm text-sky-100/70 leading-relaxed">Улитки из интернета ползут по экрану</p>
+        </div>
+        <a href="/ulipad" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-sky-400 hover:bg-sky-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 13. Галерея улиток -->
+      <div data-id="card-13" data-url="glu.html" class="animate-card tilt-card aspect-square bg-[#332b05] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/галерея.svg" alt="Галерея" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-yellow-300 leading-snug">Галерея улиток</h2>
+          <p class="text-xs md:text-sm text-yellow-100/70 mt-1 leading-relaxed">Галерея из более 700 изображений улиток</p>
+        </div>
+        <a href="glu.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 14. Ули Игра 2 -->
+      <div data-id="card-14" data-url="/NewUli/redirect.html?RUSTORE" class="animate-card tilt-card aspect-square bg-[#380a0a] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/game.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-red-300 leading-snug">Ули Игра 2</h2>
+          <p class="text-sm text-red-100/70 leading-relaxed">Поиграйте в интересную игру про улиток от Ули</p>
+        </div>
+        <a href="/NewUli/redirect.html?RUSTORE" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-red-500 hover:bg-red-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 15. SStore -->
+      <div data-id="card-15" data-url="sst.html" class="animate-card tilt-card aspect-square bg-[#0c3321] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/folder.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-green-300 leading-snug">SStore</h2>
+          <p class="text-sm text-green-100/70 leading-relaxed">Файлообменник от ули</p>
+        </div>
+        <a href="sst.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-green-400 hover:bg-green-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 16. Рейтинги -->
+      <div data-id="card-16" data-url="rec.html" class="animate-card tilt-card aspect-square bg-[#30160d] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/ranking.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-amber-200 leading-snug">Рейтинги</h2>
+          <p class="text-sm text-amber-100/70 leading-relaxed">Рейтинги Ули Игры 2 по количеству полученных ракушек</p>
+        </div>
+        <a href="rec.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 17. Генератор улиток -->
+      <div data-id="card-17" data-url="sgn.html" class="animate-card tilt-card aspect-square bg-[#360e28] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col gap-2 pointer-events-none">
+          <img src="/assets/icons/palette.svg" alt="" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3">
+          <h2 class="text-lg md:text-xl font-bold text-pink-300 leading-snug">Генератор улиток</h2>
+          <p class="text-sm text-pink-100/70 leading-relaxed">Генератор свг улиток с разными цветами</p>
+        </div>
+        <a href="sgn.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-pink-400 hover:bg-pink-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
+      <!-- 18. Узнать ID и юзернейм телеграмм бота -->
+      <div data-id="card-18" data-url="botusidname.html" class="animate-card tilt-card aspect-square bg-[#1b0c36] p-5 md:p-6 flex flex-col justify-between rounded-none shadow-xl">
+        <div class="card-content relative z-10 flex flex-col pointer-events-none">
+          <img src="/assets/icons/tg.svg" alt="Telegram" draggable="false" class="card-icon w-9 h-9 md:w-10 md:h-10 object-contain mb-3" />
+          <h2 class="text-lg md:text-xl font-bold text-violet-300 leading-snug">Узнать ID и юзернейм телеграмм бота</h2>
+          <p class="text-xs md:text-sm text-violet-100/70 mt-1 leading-relaxed">Страница для проверки токенов телеграмм ботов</p>
+        </div>
+        <a href="botusidname.html" draggable="false" class="card-btn relative z-10 w-full py-2.5 bg-violet-400 hover:bg-violet-300 text-black font-semibold text-center text-sm rounded-none transition-colors">
+          Перейти
+        </a>
+      </div>
+
     </div>
+    <footer style="margin-top: 2rem; text-align: center;"><a href="sitemap.html" style="color: #b8ddc7; text-decoration: underline;">Карта сайта</a></footer>
+  </main>
 
-    <!-- подвал с декоративными улитками -->
-    <div class="footer-snails">
-        <span>🐌</span><span>🐌💚</span><span>🐌</span><span>🐚</span><span>🐌</span><span>🍀🐌</span>
-    </div>
-    <div class="footer-copyright">© Ули 2025–2026</div>
-</div>
+  <script>
+    const grid = document.getElementById('cards-grid');
+    const resetBtn = document.getElementById('reset-order-btn');
+    const resetIcon = document.getElementById('reset-icon');
 
-<script>
-    (function() {
-        const container = document.getElementById('snail-links-container');
-        const dataUrl = 'https://uliigra2.c6t.ru/homeconfig.txt';
-        const body = document.body;
+    // Сохраняем начальный порядок
+    const defaultOrder = Array.from(grid.children).map(card => card.getAttribute('data-id'));
 
-        // Функция получения параметра ?link= из URL
-        function getRequestedLink() {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get('link');
+    // 1. Восстановление сохранённого порядка
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const storageKey = 'newuli_cards_order';
+    let savedOrder;
+    try { savedOrder = localStorage.getItem(storageKey); } catch {}
+    if (savedOrder) {
+      try {
+        const orderArray = JSON.parse(savedOrder);
+        const cardElements = Object.create(null);
+
+        Array.from(grid.children).forEach(card => {
+          cardElements[card.getAttribute('data-id')] = card;
+        });
+
+        [...new Set([...orderArray, ...defaultOrder])].forEach(id => {
+          if (cardElements[id]) {
+            grid.appendChild(cardElements[id]);
+          }
+        });
+      } catch (e) {
+        console.error('Ошибка при чтении порядка:', e);
+      }
+    }
+
+    // 2. Назначаем анимацию появления ПО ОЧЕРЕДИ согласно текущей расстановке
+    function applySequentialAnimation() {
+      Array.from(grid.children).forEach((card, index) => {
+        card.style.animationDelay = `${80 + index * 45}ms`;
+      });
+    }
+    applySequentialAnimation();
+
+    // 3. Инициализация плавного Drag & Drop
+    let isDragging = false;
+    let hasDragged = false;
+
+    grid.addEventListener('pointerdown', event => {
+      const card = event.target.closest('.tilt-card');
+      if (card) card.style.removeProperty('transform');
+    }, true);
+
+    if (typeof Sortable === 'function') new Sortable(grid, {
+      draggable: '.tilt-card',
+      forceFallback: true,
+      fallbackOnBody: true,
+      fallbackTolerance: 5,
+      fallbackClass: 'sortable-preview',
+      touchStartThreshold: 5,
+      animation: reduceMotion.matches ? 0 : 400,
+      easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+      ghostClass: 'sortable-ghost',
+      dragClass: 'sortable-drag',
+      chosenClass: 'sortable-chosen',
+      swapThreshold: 0.65,
+      delay: 160,
+      delayOnTouchOnly: true,
+      onStart: () => {
+        isDragging = true;
+        hasDragged = true;
+      },
+      onEnd: () => {
+        isDragging = false;
+        setTimeout(() => { hasDragged = false; }, 120);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify([...grid.children].map(card => card.dataset.id)));
+        } catch {}
+      }
+    });
+
+    // 4. Кнопка сброса порядка
+    resetBtn.addEventListener('click', () => {
+      resetIcon.classList.add('rotate-reset');
+      setTimeout(() => resetIcon.classList.remove('rotate-reset'), 600);
+
+      try { localStorage.removeItem(storageKey); } catch {}
+
+      const cardElements = Object.create(null);
+      Array.from(grid.children).forEach(card => {
+        cardElements[card.getAttribute('data-id')] = card;
+      });
+
+      defaultOrder.forEach(id => {
+        if (cardElements[id]) {
+          grid.appendChild(cardElements[id]);
         }
+      });
 
-        // Функция обновления мета-тегов для превью
-        function updateMetaTags(title, description) {
-            // OG tags
-            document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
-            document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
-            
-            // Twitter tags
-            document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
-            document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
-            
-            // Заголовок страницы
-            document.title = title;
+    });
+
+    // 5. 3D-наклон карточек вокруг курсора
+    window.addEventListener('pageshow', () => document.querySelector('.page-transition')?.remove());
+    const cards = document.querySelectorAll('.tilt-card');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (isDragging || e.buttons || reduceMotion.matches) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = -((y - centerY) / centerY) * 12;
+        const rotateY = ((x - centerX) / centerX) * 12;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+
+      card.addEventListener('click', e => {
+        if (hasDragged) { e.preventDefault(); return; }
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const url = card.dataset.url;
+        const icon = card.querySelector('.card-icon');
+        if (url && icon && window.uliNavigate) {
+          e.preventDefault();
+          window.uliNavigate(url, icon.src, card);
         }
+      });
+    });
+  </script>
 
-        function buildSnailCard(item, isPreview = false) {
-            const pic = item.pic || '🐌';
-            const link = item.link || '#';
-            const name = item.name || 'без имени';
-            const des = item.des || 'зелёная улитка без описания';
-
-            const card = document.createElement('div');
-            card.className = 'snail-card';
-            
-            // Добавляем класс для других карточек в режиме превью
-            if (!isPreview) {
-                card.classList.add('other-cards');
-            }
-
-            card.innerHTML = `
-                <div class="card-emoji">${pic}</div>
-                <div class="card-name">${escapeHtml(name)}</div>
-                <div class="card-description">${escapeHtml(des)}</div>
-                <a href="${escapeHtml(link)}" class="card-link" target="_blank" rel="noopener noreferrer">🐌 Перейти</a>
-            `;
-            return card;
-        }
-
-        function escapeHtml(unsafe) {
-            return unsafe
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        // Загружаем данные
-        fetch(dataUrl, { cache: "no-store" })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-                return response.text();
-            })
-            .then(rawText => {
-                if (!rawText || rawText.trim().length === 0) {
-                    throw new Error('Файл пуст');
-                }
-
-                const items = rawText.split('!').filter(part => part.trim() !== '');
-                const parsedItems = [];
-
-                for (let i = 0; i < items.length; i++) {
-                    const piece = items[i].trim();
-                    if (!piece) continue;
-                    try {
-                        const jsonItem = JSON.parse(piece);
-                        if (jsonItem && typeof jsonItem === 'object') {
-                            parsedItems.push(jsonItem);
-                        }
-                    } catch (e) {
-                        console.warn(`Ошибка парсинга JSON: ${piece}`);
-                    }
-                }
-
-                if (parsedItems.length === 0) {
-                    throw new Error('Нет валидных данных');
-                }
-
-                // Получаем запрошенную ссылку
-                const requestedLink = getRequestedLink();
-                
-                // Если есть параметр ?link=, ищем соответствующую карточку
-                if (requestedLink) {
-                    const normalizedRequest = requestedLink.toLowerCase().trim();
-                    let foundItem = null;
-                    
-                    // Ищем карточку по имени (частичное совпадение)
-                    for (const item of parsedItems) {
-                        const itemName = (item.name || '').toLowerCase().trim();
-                        if (itemName.includes(normalizedRequest) || normalizedRequest.includes(itemName)) {
-                            foundItem = item;
-                            break;
-                        }
-                    }
-
-                    if (foundItem) {
-                        // РЕЖИМ ПРЕДПРОСМОТРА - показываем только одну карточку
-                        body.classList.add('preview-mode');
-                        
-                        container.innerHTML = '';
-                        const grid = document.createElement('div');
-                        grid.className = 'links-grid';
-                        
-                        // Добавляем найденную карточку (как основную)
-                        grid.appendChild(buildSnailCard(foundItem, true));
-                        
-                        // Добавляем ссылку "назад ко всем" на uliigra2.c6t.ru/home
-                        const previewNote = document.createElement('div');
-                        previewNote.className = 'preview-note';
-                        previewNote.innerHTML = `
-                            🐌 предпросмотр страницы «${escapeHtml(foundItem.name)}»<br>
-                            <a href="https://uliigra2.c6t.ru/home" class="back-link">← ко всем страницам</a>
-                        `;
-                        
-                        container.appendChild(previewNote);
-                        container.appendChild(grid);
-                        
-                        // Обновляем мета-теги для соцсетей
-                        updateMetaTags(
-                            `Ули · ${foundItem.name}`,
-                            foundItem.des || 'зелёная улитка'
-                        );
-                    } else {
-                        // Карточка не найдена - показываем сообщение
-                        container.innerHTML = `
-                            <div class="error-fallback">
-                                <div style="font-size:3rem;">🐌❓</div>
-                                <p>страница «${escapeHtml(requestedLink)}» не найдена</p>
-                                <p style="font-size:1rem;">попробуйте другую ссылку</p>
-                                <a href="https://uliigra2.c6t.ru/home" class="back-link">← ко всем страницам</a>
-                                <div style="font-size:2rem; margin-top:1rem;">🐌🐌🐌</div>
-                            </div>
-                        `;
-                        updateMetaTags('Ули · страница не найдена', 'запрашиваемая страница отсутствует');
-                    }
-                } else {
-                    // Обычный режим - показываем все карточки
-                    container.innerHTML = '';
-                    const grid = document.createElement('div');
-                    grid.className = 'links-grid';
-
-                    parsedItems.forEach(item => {
-                        grid.appendChild(buildSnailCard(item));
-                    });
-
-                    container.appendChild(grid);
-                    updateMetaTags('Ули', 'Страница с ссылками на проекты');
-                }
-
-            })
-            .catch(error => {
-                console.error(error);
-                container.innerHTML = `
-                    <div class="error-fallback">
-                        <div style="font-size:3rem;">🐌🍂</div>
-                        <p>не удалось загрузить список страниц</p>
-                        <p style="font-size:1rem;">ошибка: ${escapeHtml(error.message)}</p>
-                        <a href="https://uliigra2.c6t.ru/home" class="back-link">← ко всем страницам</a>
-                        <div style="font-size:2rem; margin-top:1rem;">🐌🐌🐌</div>
-                    </div>
-                `;
-                updateMetaTags('Ули · ошибка', 'не удалось загрузить данные');
-            });
-
-    })();
-</script>
 </body>
 </html>

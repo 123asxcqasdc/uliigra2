@@ -19,7 +19,7 @@ const FALLBACK = [
 
     async function loadPhrases() {
         try {
-            const res = await fetch('../phra.txt', { cache: 'no-cache' });
+            const res = await fetch('/phra.txt', { cache: 'no-cache' });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const text = await res.text();
             const parts = text.split(/\n\s*\n/).map(p => p.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, "").trim()).filter(Boolean);
