@@ -1,9 +1,10 @@
 const race = document.getElementById('race');
 const status = document.getElementById('redirect-status');
-const targetLink = document.getElementById('redirect-target');
 const racers = [...race.querySelectorAll('img')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const positions = [0.12, 0.27, 0.07];
+const startPositions = [0.12, 0.27, 0.07];
+const positions = [...startPositions];
+const stages = [.27, .48, .69, .94];
 let round = 0;
 let raceTimer;
 
@@ -17,13 +18,19 @@ function renderRace() {
 
 function runRace() {
   if (reducedMotion.matches) return;
+  if (round === stages.length) {
+    positions.splice(0, positions.length, ...startPositions);
+    renderRace();
+    round = 0;
+    raceTimer = setTimeout(runRace, 740);
+    return;
+  }
   const leader = positions.indexOf(Math.max(...positions));
   const challenger = (leader + 1 + Math.floor(Math.random() * 2)) % racers.length;
-  const base = [.27, .48, .69, .94][round % 4];
+  const base = stages[round];
   positions.forEach((_, i) => {
     positions[i] = i === challenger ? base : base - (.05 + Math.random() * .09);
   });
-  race.classList.toggle('race-restart', round > 0 && round % 4 === 0);
   renderRace();
   round++;
   raceTimer = setTimeout(runRace, 740);
@@ -67,8 +74,6 @@ async function redirect() {
   if (!record || typeof record.url !== 'string' || !record.url.trim()) throw new Error('Короткая ссылка не найдена.');
   const url = new URL(record.url, location.origin);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Адрес ссылки не поддерживается.');
-  targetLink.href = url.href;
-  targetLink.hidden = false;
   const count = ref.update({ clicks: firebase.database.ServerValue.increment(1), lastAccessed: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
   await Promise.all([minimum, Promise.race([count, new Promise(resolve => setTimeout(resolve, 500))])]);
   location.replace(url.href);
