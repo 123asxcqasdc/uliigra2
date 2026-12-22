@@ -77,25 +77,6 @@ function formatSize(bytes) {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 }
 
-function getFileIcon(filename) {
-    const ext = filename.split('.').pop()?.toLowerCase() || '';
-    const icons = {
-        'pdf': '', 'doc': '', 'docx': '', 'txt': '',
-        'jpg': '', 'jpeg': '', 'png': '', 'gif': '', 'svg': '', 'webp': '',
-        'mp4': '', 'avi': '', 'mov': '', 'mkv': '',
-        'mp3': '', 'wav': '', 'flac': '',
-        'zip': '', 'rar': '', '7z': '', 'tar': '', 'gz': '',
-        'exe': '', 'msi': '',
-        'apk': '',
-        'iso': '',
-        'json': '', 'xml': '', 'csv': '',
-        'py': '', 'js': '', 'html': '', 'css': '', 'java': '',
-        'c': '', 'cpp': '', 'h': '',
-        'sb3': '', 'sb2': ''
-    };
-    return icons[ext] || '';
-}
-
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -132,7 +113,7 @@ async function uploadFile(file, customName) {
     }
 
     if (isUploading) {
-        showToast('⏳ уже загружается...');
+        showToast('уже загружается...');
         return;
     }
 
@@ -143,7 +124,7 @@ async function uploadFile(file, customName) {
 
     isUploading = true;
     uploadBtn.disabled = true;
-    uploadStatus.textContent = '⏳ чтение файла...';
+    uploadStatus.textContent = 'чтение файла...';
     progressFill.style.width = '0%';
     chunkProgress.textContent = '';
 
@@ -158,7 +139,7 @@ async function uploadFile(file, customName) {
         const totalChunks = Math.ceil(bytes.length / CHUNK_SIZE);
 
         fileInfo.innerHTML = `Файл: <span>${escapeHtml(fileName)}</span> · Размер: <span>${formatSize(bytes.length)}</span> · Кусков: <span>${totalChunks}</span>`;
-        uploadStatus.textContent = `⏳ загрузка... (0/${totalChunks})`;
+        uploadStatus.textContent = `загрузка... (0/${totalChunks})`;
 
         // Загружаем куски
         let uploadedChunks = 0;
@@ -202,7 +183,7 @@ async function uploadFile(file, customName) {
             // Обновляем прогресс
             const progress = (uploadedChunks / totalChunks) * 100;
             progressFill.style.width = progress + '%';
-            uploadStatus.textContent = `⏳ загрузка: ${Math.round(progress)}% (${uploadedChunks}/${totalChunks})`;
+            uploadStatus.textContent = `загрузка: ${Math.round(progress)}% (${uploadedChunks}/${totalChunks})`;
             chunkProgress.textContent = ` кусок ${uploadedChunks}/${totalChunks} (${formatSize(chunk.length)})`;
 
             // Пауза для предотвращения перегрузки
@@ -321,7 +302,6 @@ async function openByCode(code) {
         const size = fileData.size || 0;
         const mimeType = fileData.mimeType || 'application/octet-stream';
         const totalChunks = fileData.totalChunks || 0;
-        const icon = getFileIcon(name);
         const uploadedAt = fileData.uploadedAt?.toDate?.() || new Date();
         const dateStr = uploadedAt.toLocaleDateString('ru-RU') + ' ' +
                        uploadedAt.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
@@ -330,7 +310,7 @@ async function openByCode(code) {
             throw new Error('Файл поврежден');
         }
 
-        showToast(`⏳ загрузка ${totalChunks} кусков...`);
+        showToast(`загрузка ${totalChunks} кусков...`);
 
         // Загружаем куски
         const chunks = [];
@@ -352,7 +332,7 @@ async function openByCode(code) {
 
             if (i % 5 === 0 || i === totalChunks - 1) {
                 fileViewer.innerHTML = `
-                    <div style="color:#a0bf90;">⏳ загрузка кусков: ${i+1}/${totalChunks}</div>
+                    <div style="color:#a0bf90;">загрузка кусков: ${i+1}/${totalChunks}</div>
                 `;
             }
 
@@ -372,10 +352,10 @@ async function openByCode(code) {
         const downloadUrl = URL.createObjectURL(blob);
 
         fileViewer.innerHTML = `
-            <div class="file-icon">${icon}</div>
+            <img src="/assets/icons/folder.svg" width="32" height="32" alt="">
             <div class="file-name">${escapeHtml(name)}</div>
             <div class="file-meta">${formatSize(size)} · ${dateStr} · ${totalChunks} кусков</div>
-            <a href="${downloadUrl}" download="${escapeHtml(name)}" class="download-link">⬇ скачать файл</a>
+            <a href="${downloadUrl}" download="${escapeHtml(name)}" class="download-link">Скачать файл</a>
             <div style="margin-top:0.8rem;">
                 <a class="fast-link" href="https://uli.c6t.ru/d?code=${codeUpper}" target="_blank"> быстрая загрузка: uli.c6t.ru/d?code=${codeUpper}</a>
             </div>
