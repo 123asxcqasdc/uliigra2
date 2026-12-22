@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Генератор улиток — Ули</title>
+  <link rel="icon" href="/assets/icons/snail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/400.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/600.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="sgn.js" defer></script>
+</head>
+<body>
+  <main class="workspace sgn-workspace">
+    <nav><a href="./">Все проекты</a></nav>
+    <header>
+      <img src="/assets/icons/palette.svg" alt="" width="48" height="48">
+      <h1>Генератор улиток</h1>
+      <p>Настройте четыре цвета и скачайте свою улитку в SVG.</p>
+    </header>
+<div class="panel tool-panel">
+
+
+    <div class="generator-grid">
+        <!-- панель управления цветами -->
+        <div class="colors-panel">
+            <h3> раскрась улитку </h3>
+
+            <div class="color-row">
+                <label for="color1">Цвет 1 (основной)</label>
+                <div class="color-preview" id="preview1" style="background-color: #9266CC;"></div>
+                <input type="color" id="color1" class="color-input" value="#9266CC">
+                <span class="color-hex" id="hex1">#9266CC</span>
+            </div>
+
+            <div class="color-row">
+                <label for="color2">Цвет 2 (светло-фиол)</label>
+                <div class="color-preview" id="preview2" style="background-color: #AA8DD8;"></div>
+                <input type="color" id="color2" class="color-input" value="#AA8DD8">
+                <span class="color-hex" id="hex2">#AA8DD8</span>
+            </div>
+
+            <div class="color-row">
+                <label for="color3">Цвет 3 (жёлтый)</label>
+                <div class="color-preview" id="preview3" style="background-color: #FFCC4D;"></div>
+                <input type="color" id="color3" class="color-input" value="#FFCC4D">
+                <span class="color-hex" id="hex3">#FFCC4D</span>
+            </div>
+
+            <div class="color-row">
+                <label for="color4">Цвет 4 (оранж акцент)</label>
+                <div class="color-preview" id="preview4" style="background-color: #FFAC33;"></div>
+                <input type="color" id="color4" class="color-input" value="#FFAC33">
+                <span class="color-hex" id="hex4">#FFAC33</span>
+            </div>
+
+            <div class="button-group">
+                <button class="snail-btn" id="randomizeBtn">
+                     случайные цвета
+                </button>
+                <button class="snail-btn" id="downloadBtn">
+                     скачать SVG
+                </button>
+            </div>
+        </div>
+
+        <!-- блок предпросмотра -->
+        <div class="preview-panel">
+            <h3> предпросмотр </h3>
+            <div class="svg-preview-box" id="svgPreviewBox">
+                <svg id="liveSvg" width="200" height="200" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                    <!-- динамические пути будут вставлены скриптом -->
+                </svg>
+            </div>
+            <div class="download-info">
+                 кликни «скачать SVG» — получишь файл для турбоварпа
+            </div>
+        </div>
+    </div>
+
+
+</div>
+  </main>
+</body>
+</html>
