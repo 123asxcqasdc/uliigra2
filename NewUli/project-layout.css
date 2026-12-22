@@ -1,0 +1,34 @@
+.project-heading { display: flex; align-items: flex-start; gap: 1rem; }
+.project-heading img { flex: none; margin-top: .65rem; }
+.project-heading p { margin-bottom: 0; line-height: 1.55; }
+.gallery-tools { display: grid; gap: .6rem; margin-bottom: 1.25rem; }
+.gallery-tools p { margin: .25rem 0 0; }
+.gallery-tools input { width: min(100%, 32rem); min-height: 48px; padding: .65rem .85rem; background: #041a12; border: 1px solid var(--line); color: var(--text); font: inherit; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.gallery-card { display: grid; grid-template-rows: auto 1fr auto; gap: .75rem; padding: .75rem; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.gallery-img { width: 100%; aspect-ratio: 4 / 3; padding: 0; }
+.gallery-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-caption, .map-links a { overflow-wrap: anywhere; }
+#lightbox { width: min(58rem, calc(100% - 2rem)); max-height: 90vh; padding: 1rem; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+#lightbox::backdrop { background: #000b; }
+.viewer-bar, .viewer-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+#lightboxImgWrap { margin: 1rem 0; text-align: center; }
+#lightboxImg { max-width: 100%; max-height: 62vh; object-fit: contain; }
+.error-page strong { color: var(--accent); font: 700 clamp(4rem, 18vw, 10rem)/1 ui-monospace, monospace; }
+.tool-link, .map-links a { display: block; padding: .75rem 1rem; background: #041a12; border: 1px solid var(--line); }
+.map-links { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); padding: 0; margin: .75rem 0 1.75rem; list-style: none; }
+.map-links a { height: 100%; }
+.editor-layout { display: grid; gap: 1.25rem; }
+.editor-layout .fields { margin: 0; gap: 1rem; }
+.editor-layout .tool-actions { margin-top: 0; }
+.editor-layout .modes { margin: 0; }
+.editor-layout #note { margin: 0; }
+.svg-layout .color-row { grid-template-columns: minmax(0, 1fr) 3rem auto; padding: .65rem 0; margin: 0; border-bottom: 1px solid var(--line); }
+.svg-layout .color-preview { display: none; }
+.svg-layout .color-input { width: 100%; min-height: 2.25rem; }
+.svg-layout .button-group { margin-top: 1.25rem; gap: .75rem; }
+.svg-layout .download-info { line-height: 1.5; }
+.database-layout .file-zone { padding: 1.25rem; }
+.database-layout .status-bar { margin-top: .75rem; }
+.database-layout .table-container { min-height: 9rem; }
+.database-layout .tables-list { gap: .75rem; }
