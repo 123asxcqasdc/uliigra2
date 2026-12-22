@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="loading.css?v=2">
-  <script src="loading.js"></script>
+  <link rel="stylesheet" href="loading.css?v=3">
+  <script src="loading.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ули — экспериментальный сайт</title>
   <meta name="robots" content="noindex">
@@ -496,70 +496,15 @@
         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
       });
 
-      // 6. Анимация плавного расширения на весь экран (ease-out)
-      card.addEventListener('click', (e) => {
+      card.addEventListener('click', e => {
         if (hasDragged) { e.preventDefault(); return; }
-        const link = e.target.closest('a');
-        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (link && e.detail === 0)) return;
-        e.preventDefault();
-
-        const url = card.getAttribute('data-url');
-        if (!url || document.querySelector('.page-transition')) return;
-        if (reduceMotion.matches) { window.location.assign(url); return; }
-
-        const rect = card.getBoundingClientRect();
-        const computedBg = window.getComputedStyle(card).backgroundColor;
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const url = card.dataset.url;
         const icon = card.querySelector('.card-icon');
-
-        // Создаем элемент анимации поверх всего
-        const expander = document.createElement('div');
-        expander.className = 'page-transition';
-        expander.setAttribute('aria-hidden', 'true');
-        expander.style.position = 'fixed';
-        expander.style.top = `${rect.top}px`;
-        expander.style.left = `${rect.left}px`;
-        expander.style.width = `${rect.width}px`;
-        expander.style.height = `${rect.height}px`;
-        expander.style.backgroundColor = computedBg;
-        expander.style.zIndex = '99999';
-        expander.style.display = 'flex';
-        expander.style.alignItems = 'center';
-        expander.style.justifyContent = 'center';
-        expander.style.transition = 'all 0.45s cubic-bezier(0, 0, 0.2, 1)'; // Четкий ease-out
-        expander.style.pointerEvents = 'none';
-
-        // Если у карточки есть SVG иконка, центрируем и плавно увеличиваем ее
-        if (icon) {
-          const iconClone = icon.cloneNode(true);
-          iconClone.style.width = '64px';
-          iconClone.style.height = '64px';
-          iconClone.style.marginBottom = '0';
-          iconClone.style.transition = 'transform 0.45s cubic-bezier(0, 0, 0.2, 1)';
-          iconClone.style.transform = 'scale(1)';
-          expander.appendChild(iconClone);
+        if (url && icon && window.uliNavigate) {
+          e.preventDefault();
+          window.uliNavigate(url, icon.src);
         }
-
-        document.body.appendChild(expander);
-
-        // Форсируем перерисовку перед анимацией
-        expander.getBoundingClientRect();
-
-        // Запуск расширения на весь экран
-        requestAnimationFrame(() => {
-          expander.style.top = '0px';
-          expander.style.left = '0px';
-          expander.style.width = '100vw';
-          expander.style.height = '100vh';
-
-          if (expander.firstElementChild) {
-            expander.firstElementChild.style.transform = 'scale(2.4)';
-          }
-        });
-
-        // Перенаправление по окончании анимации
-        setTimeout(() => {
-          window.location.href = url;
-        }, 460);
       });
     });
   </script>
