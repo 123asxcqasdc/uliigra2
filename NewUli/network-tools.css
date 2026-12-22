@@ -3,7 +3,9 @@
 .network-layout input { width: 100%; min-width: 0; min-height: 48px; padding: .65rem .8rem; background: #041a12; border: 1px solid var(--line); color: var(--text); font: inherit; }
 .network-result { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: .75rem; }
 .network-result[hidden] { display: none; }
-.copy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+.copy-row { display: flex; flex-wrap: wrap; gap: .65rem; }
+.copy-row input { flex: 1 1 12rem; width: auto; }
+.copy-row button { flex: 0 0 auto; }
 .qr-result { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .qr-result img { display: block; width: min(100%, 12rem); height: auto; image-rendering: pixelated; }
 .records-layout { align-items: start; }
