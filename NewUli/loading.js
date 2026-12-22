@@ -5,6 +5,30 @@
   const key = 'newuli-splash-handoff';
   const now = () => performance.timeOrigin + performance.now();
   const splash = () => document.querySelector('.uli-splash');
+  const icons = {
+    "/NewUli/404.html": "/assets/icons/snail.svg",
+    "/NewUli/b64.html": "/assets/icons/шифр.svg",
+    "/NewUli/botusidname.html": "/assets/icons/tg.svg",
+    "/NewUli/glu.html": "/assets/icons/галерея.svg",
+    "/NewUli/index.html": "/assets/icons/snail.svg",
+    "/NewUli/lnk.html": "/assets/icons/ссылка.svg",
+    "/NewUli/nick.html": "/assets/icons/ники.svg",
+    "/NewUli/phra.html": "/assets/icons/snail.svg",
+    "/NewUli/rec.html": "/assets/icons/ranking.svg",
+    "/NewUli/rnd.html": "/assets/icons/числа.svg",
+    "/NewUli/sgn.html": "/assets/icons/palette.svg",
+    "/NewUli/sitemap.html": "/assets/icons/folder.svg",
+    "/NewUli/sqld.html": "/assets/icons/sql.svg",
+    "/NewUli/sst.html": "/assets/icons/folder.svg",
+    "/NewUli/st.html": "/assets/icons/snailtail.svg",
+    "/NewUli/": "/assets/icons/snail.svg",
+    "/NewUli": "/assets/icons/snail.svg",
+    "/home": "/assets/icons/snail.svg",
+    "/": "/assets/icons/snail.svg",
+    "/ulipad": "/assets/icons/canvas.svg",
+    "/sst": "/assets/icons/folder.svg",
+    "/st": "/assets/icons/snailtail.svg"
+  };
   let continuing = false;
   try {
     const previous = JSON.parse(sessionStorage.getItem(key));
@@ -14,6 +38,7 @@
       root.style.setProperty('--uli-orbit-delay', `${-(elapsed % 2000)}ms`);
       root.classList.add('uli-continuing');
       continuing = true;
+
     }
   } catch {}
 
@@ -21,6 +46,7 @@
   const started = performance.now();
   let leaving = false;
   let outgoing = false;
+  let working = false;
   const fallback = outgoingOnly ? null : setTimeout(finish, 6000);
 
   function reset() {
@@ -33,17 +59,20 @@
     leaving = true;
     clearTimeout(fallback);
     setTimeout(() => {
-      if (outgoing) return;
+      if (outgoing || working) return;
       root.classList.add('uli-loaded');
       setTimeout(() => { if (!outgoing) reset(); }, reduced ? 0 : 780);
     }, reduced ? 0 : Math.max(0, (continuing ? 100 : 500) - (performance.now() - started)));
   }
 
   window.uliNavigate = (destination, iconUrl, card) => {
-    if (outgoing) return;
+    if (outgoing || working) return;
     const overlay = splash();
     const url = new URL(destination, location.href);
-    if (!overlay || reduced) { location.assign(url.href); return; }
+    if (!overlay || reduced || /\/redirect(?:\.html)?$/.test(url.pathname)) {
+      location.assign(url.href);
+      return;
+    }
     outgoing = true;
     clearTimeout(fallback);
     reset();
@@ -72,14 +101,44 @@
     setTimeout(() => location.assign(url.href), clip ? 600 : 500);
   };
 
+  window.uliBeginWork = label => {
+    const overlay = splash();
+    if (!overlay) return () => {};
+    working = true;
+    clearTimeout(fallback);
+    reset();
+    const status = document.createElement('span');
+    status.className = 'uli-splash-status';
+    status.textContent = label;
+    overlay.setAttribute('aria-label', label);
+    overlay.appendChild(status);
+    void overlay.offsetWidth;
+    root.classList.add('uli-loading');
+    return () => {
+      working = false;
+      root.classList.add('uli-loaded');
+      setTimeout(() => {
+        status.remove();
+        overlay.setAttribute('aria-label', 'Загрузка страницы');
+        if (!outgoing && !working) reset();
+      }, reduced ? 0 : 780);
+    };
+  };
   if (!outgoingOnly) window.addEventListener('load', finish, { once: true });
-  if (outgoingOnly) document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-uli-transition]');
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
-        event.metaKey || event.shiftKey || event.altKey) return;
+        event.metaKey || event.shiftKey || event.altKey || link.hasAttribute('download') ||
+        (link.target && link.target.toLowerCase() !== '_self') ||
+        (outgoingOnly && !link.hasAttribute('data-uli-transition'))) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol) ||
+        link.getAttribute('href').startsWith('#') ||
+        (url.pathname === location.pathname && url.search === location.search) ||
+        /\.(?!html?$)[a-z0-9]+$/i.test(url.pathname)) return;
     event.preventDefault();
-    window.uliNavigate(link.href, splash().querySelector('.uli-splash-mark').src,
-      link.closest('.newuli-announcement'));
+    window.uliNavigate(url.href, icons[url.pathname] || '/assets/icons/snail.svg',
+      link.closest('.newuli-announcement') || link);
   });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;

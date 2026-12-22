@@ -33,7 +33,10 @@ const firebaseConfig = {
         }
     }
 
+    let creatingLink = false;
+
     async function createShortLink() {
+        if (creatingLink) return;
         const longUrl = document.getElementById('longUrl').value.trim();
         const customCode = document.getElementById('customCode').value.trim();
         const resultDiv = document.getElementById('short-link-result');
@@ -59,21 +62,25 @@ const firebaseConfig = {
             return;
         }
 
-        if (customCode) {
-            const available = await isCodeAvailable(customCode);
-            if (!available) {
-                alert('этот код уже занят, выберите другой');
-                return;
-            }
-        } else {
-            for (let attempt = 0; attempt < 5; attempt++) {
-                const candidate = generateCode();
-                if (await isCodeAvailable(candidate)) { shortCode = candidate; break; }
-            }
-            if (!shortCode) { alert('Не удалось получить свободный код. Попробуйте позже.'); return; }
-        }
-
+        const button = document.getElementById('create-short-link');
+        creatingLink = true;
+        button.disabled = true;
+        const done = window.uliBeginWork?.('Создаём короткую ссылку…');
         try {
+            if (customCode) {
+                const available = await isCodeAvailable(customCode);
+                if (!available) {
+                    alert('этот код уже занят, выберите другой');
+                    return;
+                }
+            } else {
+                for (let attempt = 0; attempt < 5; attempt++) {
+                    const candidate = generateCode();
+                    if (await isCodeAvailable(candidate)) { shortCode = candidate; break; }
+                }
+                if (!shortCode) { alert('Не удалось получить свободный код. Попробуйте позже.'); return; }
+            }
+
             await database.ref('links/' + shortCode).set({
                 url: longUrl,
                 createdAt: firebase.database.ServerValue.TIMESTAMP,
@@ -96,6 +103,10 @@ const firebaseConfig = {
         } catch (error) {
             console.error(error);
             alert('произошла ошибка при создании ссылки');
+        } finally {
+            done?.();
+            creatingLink = false;
+            button.disabled = false;
         }
     }
 

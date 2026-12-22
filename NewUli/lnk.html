@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="loading.css?v=7">
-  <script src="loading.js?v=5"></script>
+  <link rel="stylesheet" href="loading.css?v=8">
+  <script src="loading.js?v=7"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Сократитель ссылок — Ули</title>
@@ -17,7 +17,7 @@
   <script src="/assets/firebase/9.22.0/firebase-app-compat.js" defer></script>
   <script src="/assets/firebase/9.22.0/firebase-database-compat.js" defer></script>
   <script src="/assets/qrcode-generator/1.4.4/qrcode.js" defer></script>
-  <script src="lnk.js?v=2" defer></script>
+  <script src="lnk.js?v=3" defer></script>
 </head>
 <body>
   <div class="uli-splash" role="status" aria-label="Загрузка страницы">
@@ -35,7 +35,7 @@
         <h2 id="short-title">Короткая ссылка</h2>
         <label for="longUrl">Длинная ссылка<input type="url" id="longUrl" placeholder="https://example.com"></label>
         <label for="customCode">Свой код (необязательно)<input type="text" id="customCode" maxlength="50" placeholder="mylink"></label>
-        <button type="button" class="primary" onclick="createShortLink()">Создать ссылку</button>
+        <button type="button" class="primary" id="create-short-link" onclick="createShortLink()">Создать ссылку</button>
         <div class="network-result" id="short-link-result" hidden>
           <label for="shortUrl">Короткая ссылка</label>
           <div class="copy-row"><input type="text" id="shortUrl" readonly><button type="button" onclick="copyToClipboard(this, 'shortUrl')">Копировать</button></div>
