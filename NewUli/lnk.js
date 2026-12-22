@@ -65,7 +65,9 @@ const firebaseConfig = {
         const button = document.getElementById('create-short-link');
         creatingLink = true;
         button.disabled = true;
-        const done = window.uliBeginWork?.('Создаём короткую ссылку…');
+        const loading = document.getElementById('short-link-loading');
+        resultDiv.hidden = true;
+        loading.hidden = false;
         try {
             if (customCode) {
                 const available = await isCodeAvailable(customCode);
@@ -104,7 +106,7 @@ const firebaseConfig = {
             console.error(error);
             alert('произошла ошибка при создании ссылки');
         } finally {
-            done?.();
+            loading.hidden = true;
             creatingLink = false;
             button.disabled = false;
         }
