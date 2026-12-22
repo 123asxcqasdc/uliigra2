@@ -23,7 +23,7 @@
   const fallback = setTimeout(finish, 6000);
 
   function reset() {
-    root.classList.remove('uli-loading', 'uli-loaded', 'uli-continuing');
+    root.classList.remove('uli-loading', 'uli-loaded', 'uli-continuing', 'uli-outgoing');
     root.style.removeProperty('--uli-orbit-delay');
   }
 
@@ -38,7 +38,7 @@
     }, reduced ? 0 : Math.max(0, (continuing ? 100 : 500) - (performance.now() - started)));
   }
 
-  window.uliNavigate = (destination, iconUrl) => {
+  window.uliNavigate = (destination, iconUrl, card) => {
     if (outgoing) return;
     const overlay = splash();
     const url = new URL(destination, location.href);
@@ -46,13 +46,29 @@
     outgoing = true;
     clearTimeout(fallback);
     reset();
-    overlay.querySelector('.uli-splash-mark').src = iconUrl;
+    const mark = overlay.querySelector('.uli-splash-mark');
+    mark.src = iconUrl;
+    const rect = card?.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    const inset = px => `${Math.max(0, px)}px`;
+    const clip = rect && `inset(${inset(rect.top)} ${inset(width - rect.right)} ${inset(height - rect.bottom)} ${inset(rect.left)})`;
+    root.classList.add('uli-outgoing');
     // Force a new animation timeline even when clicked during the entrance.
     void overlay.offsetWidth;
     const origin = now();
     root.classList.add('uli-loading');
+    if (clip && typeof overlay.animate === 'function') {
+      overlay.animate([{ clipPath: clip }, { clipPath: 'inset(0px)' }], {
+        duration: 460, easing: 'cubic-bezier(.16, 1, .3, 1)'
+      });
+      mark.animate([
+        { transform: `translate(${rect.left + rect.width / 2 - width / 2}px, ${rect.top + rect.height / 2 - height / 2}px) scale(.65)` },
+        { transform: 'translate(0, 0) scale(1)' }
+      ], { duration: 460, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    }
     try { sessionStorage.setItem(key, JSON.stringify({ url: url.href, started: origin })); } catch {}
-    setTimeout(() => location.assign(url.href), 500);
+    setTimeout(() => location.assign(url.href), clip ? 600 : 500);
   };
 
   window.addEventListener('load', finish, { once: true });

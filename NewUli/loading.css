@@ -43,7 +43,7 @@ html.uli-loading { overflow: hidden; background: #061810; }
   html.uli-loading:not(.uli-loaded) :is(.animate-header, .animate-card, .animate-snail) {
     animation-play-state: paused;
   }
-  html.uli-loading:not(.uli-loaded) body > :not(.uli-splash):not(script):not(style) {
+  html.uli-loading:not(.uli-loaded, .uli-outgoing) body > :not(.uli-splash):not(script):not(style) {
     visibility: hidden;
   }
   .uli-loaded body > :is(header, main, footer):not(.animate-header) {

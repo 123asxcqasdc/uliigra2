@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="loading.css?v=4">
-  <script src="loading.js?v=3"></script>
+  <link rel="stylesheet" href="loading.css?v=5">
+  <script src="loading.js?v=4"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ули — экспериментальный сайт</title>
   <meta name="robots" content="noindex">
@@ -503,7 +503,7 @@
         const icon = card.querySelector('.card-icon');
         if (url && icon && window.uliNavigate) {
           e.preventDefault();
-          window.uliNavigate(url, icon.src);
+          window.uliNavigate(url, icon.src, card);
         }
       });
     });
