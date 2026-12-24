@@ -183,19 +183,35 @@
     changed();
   });
 
-  const safeSvgTags = new Set('svg g defs path rect circle ellipse line polygon polyline linearGradient radialGradient stop clipPath mask title desc'.split(' '));
+  const safeSvgTags = new Set('svg g defs path rect circle ellipse line polygon polyline linearGradient radialGradient stop clipPath mask symbol use title desc'.split(' '));
   const safeSvgAttrs = new Set('xmlns version id viewBox width height x y x1 x2 y1 y2 cx cy r rx ry fx fy fr d points transform fill fill-rule fill-opacity stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset opacity offset stop-color stop-opacity gradientUnits gradientTransform spreadMethod clip-path clip-rule clipPathUnits mask maskUnits maskContentUnits preserveAspectRatio vector-effect'.split(' '));
 
   async function validateIcon(file) {
     if (file.size > 256 * 1024) throw new Error('Размер иконки не должен превышать 256 КБ.');
-    if (/\.svg(?:\.txt)?$/i.test(file.name)) {
+    if (/\.svg$/i.test(file.name)) {
       const text = await file.text();
       if (/<!DOCTYPE|<\?/i.test(text.replace(/^\s*<\?xml\s[^?]*\?>/i, ''))) throw new Error('В SVG запрещены объявления DTD и внешние инструкции.');
       const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
-      if (doc.documentElement.localName !== 'svg' || [...doc.querySelectorAll('*')].some(node =>
-        node.namespaceURI !== 'http://www.w3.org/2000/svg' || !safeSvgTags.has(node.localName) || [...node.attributes].some(attr =>
-          (attr.name === 'xmlns:xlink' ? attr.value !== 'http://www.w3.org/1999/xlink' : !safeSvgAttrs.has(attr.name)) || attr.value.includes('\\') || (/url\s*\(/i.test(attr.value) && !/^url\(#[\w.-]+\)$/.test(attr.value))))) {
-        throw new Error('SVG должен содержать только статические фигуры, без скриптов и внешних ссылок.');
+      if (doc.documentElement.localName !== 'svg') throw new Error('Не удалось прочитать SVG.');
+      for (const node of doc.querySelectorAll('*')) {
+        if (node.namespaceURI !== 'http://www.w3.org/2000/svg' || !safeSvgTags.has(node.localName)) {
+          throw new Error('SVG содержит неподдерживаемый элемент.');
+        }
+        for (const attr of node.attributes) {
+          const value = attr.value.trim();
+          if (attr.namespaceURI === 'http://www.w3.org/2000/xmlns/') {
+            if (['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'].includes(value)) continue;
+            throw new Error('SVG содержит неподдерживаемое пространство имён.');
+          }
+          if (attr.name === 'href' || attr.name === 'xlink:href') {
+            if (['use', 'linearGradient', 'radialGradient'].includes(node.localName) && /^#[\w.:-]+$/.test(value)) continue;
+            throw new Error('В SVG разрешены только ссылки на элементы внутри файла.');
+          }
+          if (value.includes('\\') || (/url\s*\(/i.test(value) && !/^url\(\s*(['"]?)#[\w.:-]+\1\s*\)$/i.test(value))) {
+            throw new Error('В SVG разрешены только ссылки на элементы внутри файла.');
+          }
+          if (!safeSvgAttrs.has(attr.name)) throw new Error('SVG содержит неподдерживаемый атрибут.');
+        }
       }
       return { ext: 'svg', blob: new Blob([new XMLSerializer().serializeToString(doc.documentElement)], { type: 'image/svg+xml' }) };
     }
