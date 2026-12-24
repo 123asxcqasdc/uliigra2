@@ -70,7 +70,7 @@
   }
 
   function loadDictionary() {
-    dictionary ??= fetch('/assets/lang/en.json?v=2')
+    dictionary ??= fetch('/assets/lang/en.json?v=3')
       .then(response => { if (!response.ok) throw new Error('Locale unavailable'); return response.json(); })
       .then(entries => {
         for (const [source, template] of Object.entries(entries)) {
