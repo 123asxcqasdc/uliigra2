@@ -11,6 +11,20 @@
   const status = get('editor-status');
   const commitLink = get('editor-commit');
   const files = new Map();
+  const tokenKey = 'uli_homeedit_pat';
+  const remember = get('remember-pat');
+  try {
+    const savedToken = localStorage.getItem(tokenKey);
+    if (savedToken) {
+      get('pat').value = savedToken;
+      remember.checked = true;
+    }
+  } catch {}
+  remember.addEventListener('change', () => {
+    if (!remember.checked) {
+      try { localStorage.removeItem(tokenKey); } catch {}
+    }
+  });
   let snapshot;
   let selected;
   let busy = false;
@@ -174,13 +188,13 @@
 
   async function validateIcon(file) {
     if (file.size > 256 * 1024) throw new Error('Размер иконки не должен превышать 256 КБ.');
-    if (/\.svg$/i.test(file.name)) {
+    if (/\.svg(?:\.txt)?$/i.test(file.name)) {
       const text = await file.text();
       if (/<!DOCTYPE|<\?/i.test(text.replace(/^\s*<\?xml\s[^?]*\?>/i, ''))) throw new Error('В SVG запрещены объявления DTD и внешние инструкции.');
       const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
       if (doc.documentElement.localName !== 'svg' || [...doc.querySelectorAll('*')].some(node =>
         node.namespaceURI !== 'http://www.w3.org/2000/svg' || !safeSvgTags.has(node.localName) || [...node.attributes].some(attr =>
-          !safeSvgAttrs.has(attr.name) || attr.value.includes('\\') || (/url\s*\(/i.test(attr.value) && !/^url\(#[\w.-]+\)$/.test(attr.value))))) {
+          (attr.name === 'xmlns:xlink' ? attr.value !== 'http://www.w3.org/1999/xlink' : !safeSvgAttrs.has(attr.name)) || attr.value.includes('\\') || (/url\s*\(/i.test(attr.value) && !/^url\(#[\w.-]+\)$/.test(attr.value))))) {
         throw new Error('SVG должен содержать только статические фигуры, без скриптов и внешних ссылок.');
       }
       return { ext: 'svg', blob: new Blob([new XMLSerializer().serializeToString(doc.documentElement)], { type: 'image/svg+xml' }) };
@@ -242,6 +256,10 @@
       dirty = false;
       updatePicker();
       message('Каталог загружен. Можно редактировать карточки.');
+      if (remember.checked) {
+        try { localStorage.setItem(tokenKey, token); }
+        catch { message('Каталог загружен, но браузер не сохранил токен.'); }
+      }
     } catch (error) { message(error.message); }
     finally { setBusy(false); }
   });

@@ -394,7 +394,6 @@
   "Подключение к GitHub": "Connect to GitHub",
   "Репозиторий:": "Repository:",
   "Персональный токен GitHub": "GitHub personal access token",
-  "Токен отправляется только в API GitHub и не сохраняется. Для выбранного репозитория нужно право Contents: Read and write.": "The token is sent only to the GitHub API and is not saved. It needs Contents: Read and write for this repository.",
   "Загрузить карточки": "Load cards",
   "Сохранить в GitHub": "Save to GitHub",
   "Сохранение создаёт один коммит в выбранной ветке. Для черновика выберите существующую рабочую ветку вместо main.": "Saving creates one commit on the selected branch. Use an existing working branch instead of main for drafts.",
@@ -432,5 +431,8 @@
   "GitHub не нашёл ветку, файл или репозиторий. Проверьте ветку и доступ токена.": "GitHub could not find the branch, file, or repository. Check the branch and token access.",
   "GitHub не принял изменение. Проверьте правила ветки или загрузите её заново.": "GitHub rejected the change. Check the branch rules or reload the branch.",
   "Ошибка GitHub: HTTP {0}.": "GitHub error: HTTP {0}.",
-  "Не удалось прочитать home.html из GitHub.": "Could not read home.html from GitHub."
+  "Не удалось прочитать home.html из GitHub.": "Could not read home.html from GitHub.",
+  "Запомнить токен в этом браузере": "Remember token in this browser",
+  "Токен отправляется только в API GitHub. Сохраняйте его только на доверенном устройстве: он хранится без шифрования. Нужно право Contents: Read and write.": "The token is sent only to the GitHub API. Save it only on a trusted device: it is stored unencrypted. Contents: Read and write is required.",
+  "Каталог загружен, но браузер не сохранил токен.": "The catalog loaded, but the browser could not save the token."
 }
