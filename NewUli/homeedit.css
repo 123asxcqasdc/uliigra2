@@ -7,3 +7,6 @@
 .home-editor button:disabled { opacity: .5; cursor: not-allowed; }
 #editor-status { overflow-wrap: anywhere; margin: 0; }
 .home-editor [hidden] { display: none; }
+
+.home-editor label[for="remember-pat"] { display: flex; align-items: center; }
+.home-editor #remember-pat { width: auto; min-height: 0; }

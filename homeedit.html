@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="/NewUli/tool-layout.css">
   <link rel="stylesheet" href="/NewUli/project-layout.css">
   <link rel="stylesheet" href="/NewUli/network-tools.css">
-  <link rel="stylesheet" href="/NewUli/homeedit.css">
-  <script src="/assets/lang/locale.js?v=3" defer></script>
-  <script src="/NewUli/homeedit.js" defer></script>
+  <link rel="stylesheet" href="/NewUli/homeedit.css?v=2">
+  <script src="/assets/lang/locale.js?v=4" defer></script>
+  <script src="/NewUli/homeedit.js?v=2" defer></script>
 </head>
 <body>
   <main class="workspace home-editor">
@@ -30,7 +30,8 @@
         <form id="repo-form" class="editor-fields" autocomplete="off">
           <label for="branch">Ветка<input id="branch" value="main" required maxlength="200" spellcheck="false"></label>
           <label for="pat">Персональный токен GitHub<input type="password" id="pat" required autocomplete="off" spellcheck="false"></label>
-          <p class="tool-label">Токен отправляется только в API GitHub и не сохраняется. Для выбранного репозитория нужно право Contents: Read and write.</p>
+          <label for="remember-pat"><input type="checkbox" id="remember-pat"> Запомнить токен в этом браузере</label>
+          <p class="tool-label">Токен отправляется только в API GitHub. Сохраняйте его только на доверенном устройстве: он хранится без шифрования. Нужно право Contents: Read and write.</p>
           <button class="primary" type="submit">Загрузить карточки</button>
         </form>
         <button type="button" id="save-catalog" disabled>Сохранить в GitHub</button>
@@ -54,7 +55,7 @@
             <label for="card-url">Ссылка<input id="card-url" maxlength="1000" placeholder="/rnd или https://example.com"></label>
             <div class="editor-icon-row">
               <img id="icon-preview" src="/assets/icons/snail.svg" width="48" height="48" alt="">
-              <label for="card-icon">Новая иконка (SVG или PNG)<input type="file" id="card-icon" accept=".svg,.png,image/svg+xml,image/png"></label>
+              <label for="card-icon">Новая иконка (SVG или PNG)<input type="file" id="card-icon" accept=".svg,.txt,.png,image/svg+xml,image/png"></label>
             </div>
           </div>
         </fieldset>
